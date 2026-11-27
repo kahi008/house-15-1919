@@ -1,0 +1,29 @@
+/* Everything the owner may need to change lives here. */
+window.SITE = {
+  price: 847000,
+  assumableRate: 4.89,          // VA loan note rate, percent
+
+  // Today's average 30-year fixed rate (Freddie Mac PMMS). Update weekly-ish.
+  marketRate: 7.21,             // Freddie Mac PMMS 30-yr fixed
+  marketRateDate: "Nov 25, 2026",
+
+  // Fill these in to turn on the full payment calculator.
+  loanBalance: null,            // approximate unpaid principal, e.g. 560000
+  loanMonthlyPI: null,          // current principal + interest payment, e.g. 2970
+  sellerCarryRate: null,        // e.g. 6.0  (leave null to show "negotiable")
+
+  // Seller credit at closing for buyers represented by the preferred brokerage.
+  buyerBonus: {
+    enabled: true,
+    amountText: "$1,000",
+  },
+
+  // Contact form delivery. Free Web3Forms access key tied to the house email.
+  web3formsKey: "",
+
+  mlsNumber: "",                // add once the MLS listing is live
+  listingBrokerage: "Nathalie Mullinix REALTY UNIVERSAL, Inc.",
+
+  // Optional analytics. Leave blank until ads start.
+  ga4Id: "",
+};
