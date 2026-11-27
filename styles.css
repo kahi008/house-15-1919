@@ -55,7 +55,7 @@ section { padding: 72px 0; }
 .topbar-nav a { color: var(--lava); text-decoration: none; font-weight: 500; }
 .topbar-nav a:hover { color: var(--fern); }
 .topbar .btn { margin-left: auto; }
-@media (min-width: 900px) { .topbar-nav { display: flex; } .topbar .btn { margin-left: 0; } }
+@media (min-width: 1180px) { .topbar-nav { display: flex; } .topbar .btn { margin-left: 0; } }
 @media (max-width: 520px) { .topbar-address span { display: none; } }
 
 /* Hero: full-bleed crossfading photos with a calm panel over them */
