@@ -37,7 +37,16 @@
     $("[data-p100-market]").textContent = money(b);
     $("[data-p100-save]").textContent = money(b - a);
     $("[data-p100-save-yr]").textContent = money((b - a) * 12);
-    $("[data-per100]").hidden = false;
+    if (S.loanBalance && S.loanMonthsLeft) {
+      var n = S.loanMonthsLeft, d = pmt(S.loanBalance, S.marketRate, n) - pmt(S.loanBalance, S.assumableRate, n);
+      $("[data-hs-bal]").textContent = money(S.loanBalance);
+      $("[data-hs-month]").textContent = money(d);
+      $("[data-hs-year]").textContent = money(d * 12);
+      $("[data-hs-years]").textContent = String(Math.round(n / 12 * 10) / 10);
+      $("[data-house-save]").hidden = false;
+    } else {
+      $("[data-per100]").hidden = false;
+    }
   }
 
   /* Calculator: only when the owner has filled in the loan figures */
