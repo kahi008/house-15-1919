@@ -40,8 +40,8 @@
     if (S.loanBalance && S.loanMonthsLeft) {
       var n = S.loanMonthsLeft, d = pmt(S.loanBalance, S.marketRate, n) - pmt(S.loanBalance, S.assumableRate, n);
       $("[data-hs-bal]").textContent = money(S.loanBalance);
-      $("[data-hs-month]").textContent = money(d);
-      $("[data-hs-year]").textContent = money(d * 12);
+      $("[data-hs-month]").textContent = money(Math.round(d / 10) * 10);
+      $("[data-hs-year]").textContent = money(Math.round(d * 12 / 100) * 100);
       $("[data-hs-years]").textContent = String(Math.round(n / 12 * 10) / 10);
       $("[data-house-save]").hidden = false;
     } else {

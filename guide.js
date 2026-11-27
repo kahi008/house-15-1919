@@ -12,7 +12,8 @@
   var pay = function (rate) { var i = rate / 1200; return bal * i / (1 - Math.pow(1 + i, -months)); };
   var diff = pay(m) - pay(a);
   if (!(diff > 0)) return;
-  var targets = [["[data-sv-total]", diff * months], ["[data-sv-month]", diff], ["[data-sv-year]", diff * 12]];
+  var near = function (n, step) { return Math.round(n / step) * step; };
+  var targets = [["[data-sv-total]", near(diff * months, 1000)], ["[data-sv-month]", near(diff, 10)], ["[data-sv-year]", near(diff * 12, 100)]];
   targets.forEach(function (t) { setAll(t[0], money(t[1])); });
   setAll("[data-sv-balance]", money(bal));
   setAll("[data-sv-years]", String(Math.round(months / 12 * 10) / 10));
