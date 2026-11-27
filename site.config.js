@@ -9,6 +9,7 @@ window.SITE = {
 
   // Fill these in to turn on the full payment calculator.
   loanBalance: null,            // approximate unpaid principal, e.g. 560000
+  loanMonthsLeft: null, // months left on the VA loan, e.g. 330
   loanMonthlyPI: null,          // current principal + interest payment, e.g. 2970
   sellerCarryRate: null,        // e.g. 6.0  (leave null to show "negotiable")
 
