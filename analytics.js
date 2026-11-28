@@ -2,7 +2,7 @@
    IDs live here so every page, including guides, loads the same tags. */
 (function () {
   var GA4_ID = "G-ZVZDC6PYSN";   // GA4 property "myhawaiidreamhome.com", stream "House website"
-  var META_PIXEL_ID = "";        // fill in once the Meta pixel exists
+  var META_PIXEL_ID = "1153046920535074"; // Meta dataset "myhawaiidreamhome.com site", portfolio My Hawaii Dream Home
 
   if (GA4_ID) {
     var s = document.createElement("script");
