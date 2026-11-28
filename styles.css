@@ -19,7 +19,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 body { margin: 0; font-family: var(--font); color: var(--lava); background: var(--paper); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--fern); }
 :focus-visible { outline: 3px solid #0E7C86; outline-offset: 2px; }
 .loan :focus-visible, .bonus :focus-visible, .hero :focus-visible, .foot :focus-visible { outline-color: var(--lehua); }
