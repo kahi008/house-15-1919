@@ -269,16 +269,6 @@
     send(collect(nForm), nStatus, nForm);
   });
 
-  /* Optional analytics */
-  if (S.ga4Id) {
-    var s = document.createElement("script");
-    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(S.ga4Id);
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date()); window.gtag("config", S.ga4Id);
-  }
-
   /* Hero slideshow: crossfade every 6s, pausable, swipeable; no auto-advance for reduced motion */
   (function () {
     var root = $(".hero"); if (!root) return;
