@@ -32,20 +32,13 @@
     $("[data-market-block]").hidden = false;
     $("[data-market-rate]").textContent = S.marketRate.toFixed(2);
     $("[data-market-date]").textContent = S.marketRateDate || "this week";
-    var a = pmt(100000, S.assumableRate, 360), b = pmt(100000, S.marketRate, 360);
-    $("[data-p100-this]").textContent = money(a);
-    $("[data-p100-market]").textContent = money(b);
-    $("[data-p100-save]").textContent = money(b - a);
-    $("[data-p100-save-yr]").textContent = money((b - a) * 12);
     if (S.loanBalance && S.loanMonthsLeft) {
       var n = S.loanMonthsLeft, d = pmt(S.loanBalance, S.marketRate, n) - pmt(S.loanBalance, S.assumableRate, n);
-      $("[data-hs-bal]").textContent = money(S.loanBalance);
       $("[data-hs-month]").textContent = money(Math.round(d / 10) * 10);
       $("[data-hs-year]").textContent = money(Math.round(d * 12 / 100) * 100);
+      $("[data-hs-total]").textContent = money(Math.round(d * n / 1000) * 1000);
       $("[data-hs-years]").textContent = String(Math.round(n / 12 * 10) / 10);
       $("[data-house-save]").hidden = false;
-    } else {
-      $("[data-per100]").hidden = false;
     }
   }
 
@@ -103,7 +96,7 @@
     ["22-aerial-lot-2", "view", "Aerial of the acre from the side, lot lines approximate"],
     ["23-aerial-ocean", "view", "Aerial toward the ocean, lot lines approximate"],
     ["24-balcony-view", "view", "Mauna Kea from the top deck on a clear day"],
-    ["makuu-cliffs", "view", "Makuʻu sea cliffs, about a mile away"]
+    ["puna-coast", "view", "The Puna coast near Kahakai Park, a short drive away"]
   ];
   var grid = $("[data-grid]");
   PHOTOS.forEach(function (p, i) {
