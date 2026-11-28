@@ -156,7 +156,7 @@
   lb.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
 
   /* CTA buttons pre-tick the matching interest */
-  var interestMap = { assume: "Loan details and fact sheet", agent: "Make an offer through the partner agent", offer: "Make an offer through the partner agent", acre: "Second acre", showing: "In-person showing", video: "Live video tour" };
+  var interestMap = { assume: "Loan details and fact sheet", agent: "Make an offer through the partner agent", offer: "Make an offer through the partner agent", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island" };
   $$("[data-cta]").forEach(function (a) {
     a.addEventListener("click", function () {
       track("cta_click", { location: a.dataset.cta });
@@ -165,6 +165,19 @@
       $$('.form input[name="interest"]').forEach(function (c) { if (c.value === want) c.checked = true; });
     });
   });
+
+  /* Guide pages link here as ?ask=<interest>&from=<guide>#contact: tick the box and note the page */
+  try {
+    var qs = new URLSearchParams(location.search), ask = interestMap[qs.get("ask")];
+    if (ask) $$('.form input[name="interest"]').forEach(function (c) { if (c.value === ask) c.checked = true; });
+    var from = (qs.get("from") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 40);
+    if (from) {
+      var gf = $("[data-form]"), h = document.createElement("input");
+      h.type = "hidden"; h.name = "came_from_guide"; h.value = from;
+      if (gf) gf.appendChild(h);
+      track("guide_lead_click", { guide: from, ask: qs.get("ask") || "" });
+    }
+  } catch (err) {}
 
   /* Sticky mobile CTA appears after the hero, hides near the form */
   var sticky = $(".sticky-cta"), hero = $(".hero"), contact = $("#contact");

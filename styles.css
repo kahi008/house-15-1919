@@ -301,3 +301,9 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 @media (min-width: 900px) { .pot-grid { grid-template-columns: repeat(2, 1fr); } }
 .pot { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 8px; }
 .pot:first-child { border-top: 4px solid var(--lehua); }
+
+/* Mid-guide prompt to ask a question */
+.guide-ask { padding: 8px 0 32px; }
+.guide-ask .guide-col { background: var(--paper); border: 2px solid var(--fern); border-radius: var(--radius); padding: 22px 24px; }
+.guide-ask-h { font-weight: 700; font-size: 1.15rem; margin-bottom: .35em; color: var(--lava); }
+.guide-ask p:last-child { margin-bottom: 0; }
