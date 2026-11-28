@@ -360,3 +360,16 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .calc .opt { font-weight: 400; color: #B9C4C1; }
 .calc-hint { font-size: .88rem; color: #B9C4C1; }
 .calc input[type=range]:disabled { opacity: .4; }
+
+/* Savings breakdown and broker pop-up (Nov 28) */
+.hs-math { display: grid; gap: 8px; margin: 14px 0 10px; max-width: 560px; }
+.hs-math div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.hs-math dt { color: var(--muted); }
+.hs-math dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-math .hs-diff dt { color: inherit; font-weight: 600; }
+.nudge label { display: grid; gap: 4px; font-weight: 500; font-size: .95rem; }
+.nudge input:not([type=checkbox]):not([type=hidden]), .nudge select { font: inherit; padding: 11px; border: 1px solid #BFCAC6; border-radius: 8px; width: 100%; background: #fff; }
+.nudge .opt { font-weight: 400; color: var(--muted); }
+.nudge .fine { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+.nudge .form-status:empty { display: none; }
+@media (max-width: 899px) { .nudge { max-height: calc(100vh - 24px); overflow-y: auto; } .sticky-cta.under-nudge { display: none; } }

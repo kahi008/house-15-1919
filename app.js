@@ -35,59 +35,39 @@
     $("[data-market-date]").textContent = S.marketRateDate || "this week";
     if (S.loanBalance && S.loanMonthsLeft) {
       var n = S.loanMonthsLeft, d = pmt(S.loanBalance, S.marketRate, n) - pmt(S.loanBalance, S.assumableRate, n);
-      $("[data-hs-month]").textContent = money(Math.round(d / 10) * 10);
-      $("[data-hs-year]").textContent = money(Math.round(d * 12 / 100) * 100);
+      $("[data-hs-month]").textContent = money(Math.round(pmt(S.loanBalance, S.marketRate, n) / 10) * 10 - Math.round(pmt(S.loanBalance, S.assumableRate, n) / 10) * 10);
+      $("[data-hs-year]").textContent = money(Math.round((Math.round(pmt(S.loanBalance, S.marketRate, n) / 10) * 10 - Math.round(pmt(S.loanBalance, S.assumableRate, n) / 10) * 10) * 12 / 100) * 100);
       $("[data-hs-total]").textContent = money(Math.round(d * n / 1000) * 1000);
       $("[data-hs-years]").textContent = String(Math.round(n / 12 * 10) / 10);
+      var pNew = pmt(S.loanBalance, S.marketRate, n), pOld = pmt(S.loanBalance, S.assumableRate, n);
+      var set = function (k, v) { $$("[data-" + k + "]").forEach(function (el) { el.textContent = v; }); };
+      set("hs-bal", money(S.loanBalance)); set("hs-bal2", money(S.loanBalance));
+      set("hs-mrate", S.marketRate.toFixed(2)); set("hs-rate", (S.assumableRate || 4.89).toFixed(2));
+      set("hs-new", money(Math.round(pNew / 10) * 10)); set("hs-old", money(Math.round(pOld / 10) * 10));
+      set("hs-month2", money(Math.round(pNew / 10) * 10 - Math.round(pOld / 10) * 10));
+      set("hs-year2", "about " + money(Math.round((Math.round(pNew / 10) * 10 - Math.round(pOld / 10) * 10) * 12 / 100) * 100) + " a year");
+      set("hs-months", String(n));
       $("[data-house-save]").hidden = false;
     }
   }
 
-  /* Calculator: uses the exact payment if the owner fills it in, otherwise estimates it from balance and term */
+  /* Payment example: half the gap down, half financed, all at the assumable rate. No inputs, on purpose. */
   var loanPI = S.loanMonthlyPI || (S.loanBalance && S.loanMonthsLeft ? pmt(S.loanBalance, S.assumableRate || 4.89, S.loanMonthsLeft) : 0);
   if (S.loanBalance && loanPI && S.marketRate) {
     var calc = $("[data-calc]");
+    var gap = Math.max(0, S.price - S.loanBalance), half = Math.round(gap / 2 / 500) * 500;
+    var cr = S.sellerCarryRate || S.assumableRate || 4.89;
+    var note = pmt(gap - half, cr, 360), monthAssume = loanPI + note, monthNew = pmt(S.price - half, S.marketRate, 360);
+    var put = function (k, v) { $$("[data-" + k + "]", calc).forEach(function (el) { el.textContent = v; }); };
+    put("calc-price", money(S.price)); put("bal", money(S.loanBalance)); put("bal2", money(S.loanBalance));
+    put("gap", money(gap)); put("half", money(half)); put("half2", money(gap - half)); put("half3", money(gap - half));
+    put("carry-rate", cr.toFixed(2)); put("mrate2", S.marketRate.toFixed(2)); put("rate", (S.assumableRate || 4.89).toFixed(2));
+    put("month-loan", money(loanPI)); put("month-note", money(note));
+    put("month-assume", "about " + money(Math.round(monthAssume / 10) * 10));
+    put("month-new", money(Math.round(monthNew / 10) * 10));
+    var diff = Math.round(monthNew / 10) * 10 - Math.round(monthAssume / 10) * 10;
+    put("calc-save", diff > 0 ? "About " + money(diff) + " a month less than a new loan with the same down payment." : "");
     calc.hidden = false;
-    var down = $("[data-down]", calc), carry = $("[data-carry]", calc);
-    var carryRate = $("[data-carry-rate]", calc), lenderRate = $("[data-lender-rate]", calc);
-    var gap = Math.max(0, S.price - S.loanBalance);
-    down.max = String(gap);
-    carryRate.value = S.sellerCarryRate || S.assumableRate || 4.89;
-    lenderRate.value = S.marketRate;
-    $("[data-gap]", calc).textContent = money(gap);
-    $("[data-bal]", calc).textContent = money(S.loanBalance);
-    $("[data-bal2]", calc).textContent = money(S.loanBalance);
-    $("[data-calc-price]", calc).textContent = money(S.price);
-    var tracked = false;
-    var run = function (e) {
-      var d = Math.min(Number(down.value), gap), rest = gap - d;
-      var keepAll = e && e.target === down && Number(carry.value) >= Number(carry.max);
-      carry.max = String(rest);
-      if (keepAll || Number(carry.value) > rest) carry.value = String(rest);
-      carry.disabled = rest === 0;
-      var c = Math.min(Number(carry.value), rest), l = rest - c;
-      var cr = Number(carryRate.value) || 0, lr = Number(lenderRate.value) || 0;
-      var note = pmt(c, cr, 360), lend = pmt(l, lr, 360);
-      var monthAssume = loanPI + note + lend;
-      var monthNew = pmt(S.price - d, S.marketRate, 360);
-      var owed = S.loanBalance + c + l;
-      var blend = owed ? (S.loanBalance * (S.assumableRate || 4.89) + c * cr + l * lr) / owed : 0;
-      $("[data-down-out]", calc).textContent = money(d);
-      $("[data-carry-out]", calc).textContent = money(c);
-      $("[data-lender-out]", calc).textContent = l > 0 ? "A lender would cover the other " + money(l) + "." : (rest ? "The seller covers all of it." : "Your down payment covers all of it.");
-      $("[data-month-loan]", calc).textContent = money(loanPI);
-      $("[data-month-note]", calc).textContent = money(note);
-      $("[data-month-lender]", calc).textContent = money(lend);
-      $("[data-lender-row]", calc).hidden = l === 0;
-      $("[data-month-assume]", calc).textContent = money(monthAssume);
-      $("[data-blend]", calc).textContent = (Math.round(blend * 100) / 100).toFixed(2) + "%";
-      $("[data-month-new]", calc).textContent = money(monthNew);
-      var diff = monthNew - monthAssume;
-      $("[data-calc-save]", calc).textContent = diff > 0 ? "About " + money(Math.round(diff / 10) * 10) + " a month less than a new loan with the same down payment." : "";
-      if (e && !tracked) { tracked = true; track("calculator_use"); }
-    };
-    [down, carry, carryRate, lenderRate].forEach(function (el) { el.addEventListener("input", run); });
-    run();
   }
 
   /* Buyer credit amount */
@@ -248,7 +228,7 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.success) {
         statusEl.className = "form-status ok";
-        statusEl.textContent = "Sent. The owner will get back to you within a day.";
+        statusEl.textContent = form && form.dataset.nudgeForm !== undefined ? "Sent. We'll pass it to Nathalie, and you'll hear back within a day." : "Sent. The owner will get back to you within a day.";
         if (form) form.reset();
         track("generate_lead", { form: form && form.dataset.nudgeForm !== undefined ? "popup" : "contact" });
         store.set("hp_lead", "1");
@@ -284,26 +264,43 @@
     send(data, status, form);
   });
 
-  /* Delayed nudge: once per visitor, never on load, never after a lead */
+  /* Broker pop-up: after 40 seconds or past the middle of the page, once per visit, never after a lead */
   var nudge = $("[data-nudge]"), nForm = $("[data-nudge-form]"), nStatus = $("[data-nudge-status]");
+  var visit = {
+    get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+  };
   var nudgeShown = false;
   var showNudge = function () {
-    if (nudgeShown || store.get("hp_nudge") || store.get("hp_lead")) return;
+    if (nudgeShown || visit.get("hp_broker") || store.get("hp_lead")) return;
     if (!lb.hidden) return;
     if (contact.getBoundingClientRect().top < window.innerHeight) return;
-    nudgeShown = true; store.set("hp_nudge", "1"); nudge.hidden = false; track("popup_shown");
+    nudgeShown = true; visit.set("hp_broker", "1"); nudge.hidden = false; sticky.classList.add("under-nudge"); track("popup_shown");
   };
+  var hideNudge = function () { nudge.hidden = true; sticky.classList.remove("under-nudge"); };
   setTimeout(showNudge, 40000);
   window.addEventListener("scroll", function () {
     var h = document.documentElement;
     if ((h.scrollTop + window.innerHeight) / h.scrollHeight > 0.55) showNudge();
   }, { passive: true });
-  $("[data-nudge-close]").addEventListener("click", function () { nudge.hidden = true; });
+  $("[data-nudge-close]").addEventListener("click", hideNudge);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !nudge.hidden) hideNudge(); });
   nForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    var email = nForm.elements.email;
-    if (!email.validity.valid || !email.value) { nStatus.className = "form-status err"; nStatus.textContent = "Add an email address to get the numbers."; email.focus(); return; }
-    send(collect(nForm), nStatus, nForm);
+    var el = nForm.elements.contact, c = el.value.trim(), digits = c.replace(/\D/g, "");
+    var bad = function (msg) { nStatus.className = "form-status err"; nStatus.textContent = msg; el.focus(); };
+    var data = collect(nForm);
+    delete data.contact;
+    if (c.indexOf("@") > -1) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return bad("Check the email address; it looks incomplete.");
+      data.email = c;
+    } else if (digits.length >= 7) {
+      data.phone = c;
+    } else {
+      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so Nathalie can reach you.");
+    }
+    try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
+    send(data, nStatus, nForm);
   });
 
   /* Hero slideshow: crossfade every 6s, pausable, swipeable; no auto-advance for reduced motion */
