@@ -166,14 +166,12 @@
     });
   });
 
-  /* No agent? Point them to the brokerage route and tick it */
+  /* Agents writing in for a client don't need the brokerage box */
   (function () {
-    var sel = document.querySelector('.form select[name="agent"]'), note = document.querySelector("[data-agent-nudge]");
-    if (!sel || !note) return;
+    var sel = document.querySelector('.form select[name="agent"]');
+    if (!sel) return;
     sel.addEventListener("change", function () {
-      var none = sel.value === "No";
-      note.hidden = !none;
-      if (none) document.querySelectorAll('.form input[name="interest"]').forEach(function (c) { if (c.value === "Buy through the brokerage") c.checked = true; });
+      if (sel.value === "I'm an agent") document.querySelectorAll('.form input[name="interest"]').forEach(function (c) { if (c.value === "Buy through the brokerage") c.checked = false; });
     });
   })();
 
