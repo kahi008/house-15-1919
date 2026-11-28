@@ -19,6 +19,7 @@
     window.dataLayer.push(Object.assign({ event: name }, params || {}));
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
     if (typeof window.fbq === "function" && name === "generate_lead") window.fbq("track", "Lead");
+    if (typeof window.gtag === "function" && name === "generate_lead") window.gtag("event", "manual_event_SUBMIT_LEAD_FORM", params || {});  /* Google Ads lead conversion */
   };
 
   /* Config-driven text */
