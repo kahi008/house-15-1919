@@ -142,6 +142,12 @@ section { padding: 72px 0; }
 .calc-out div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #3A4441; padding-bottom: 8px; }
 .calc-out dt { color: #B9C4C1; }
 .calc-out dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc-sub { color: #DDE5E2; margin: 0 0 16px; }
+.calc .calc-total { border-bottom-color: #8A9692; }
+.calc .calc-total dt { color: #fff; font-weight: 600; }
+.calc .calc-total dd { font-size: 1.35rem; }
+.calc-save { font-weight: 600; margin: 0 0 12px; }
+.calc .btn { margin-top: 8px; }
 .loan .fine { color: #9FACA9; }
 .steps-h { margin-top: 8px; }
 .steps { padding-left: 1.3em; margin: 0 0 18px; max-width: 70ch; }

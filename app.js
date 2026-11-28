@@ -42,8 +42,9 @@
     }
   }
 
-  /* Calculator: only when the owner has filled in the loan figures */
-  if (S.loanBalance && S.loanMonthlyPI && S.marketRate) {
+  /* Calculator: uses the exact payment if the owner fills it in, otherwise estimates it from balance and term */
+  var loanPI = S.loanMonthlyPI || (S.loanBalance && S.loanMonthsLeft ? pmt(S.loanBalance, S.assumableRate || 4.89, S.loanMonthsLeft) : 0);
+  if (S.loanBalance && loanPI && S.marketRate) {
     var calc = $("[data-calc]");
     calc.hidden = false;
     var carry = $("[data-carry]", calc), carryRate = $("[data-carry-rate]", calc);
@@ -51,16 +52,24 @@
     carry.max = String(Math.floor(gap / 5000) * 5000);
     carry.value = String(Math.min(Number(carry.value), Number(carry.max)));
     carryRate.value = S.sellerCarryRate || 6;
-    var run = function () {
+    $("[data-gap]", calc).textContent = money(gap);
+    $("[data-bal]", calc).textContent = money(S.loanBalance);
+    var tracked = false;
+    var run = function (e) {
       var c = Number(carry.value), cr = Number(carryRate.value) || 0;
       var cash = S.price - S.loanBalance - c;
-      var monthAssume = S.loanMonthlyPI + pmt(c, cr, 360);
+      var note = pmt(c, cr, 360);
+      var monthAssume = loanPI + note;
       var monthNew = pmt(S.price - cash, S.marketRate, 360);
       $("[data-carry-out]", calc).textContent = money(c);
-      $("[data-bal]", calc).textContent = money(S.loanBalance);
       $("[data-cash]", calc).textContent = money(cash);
+      $("[data-month-loan]", calc).textContent = money(loanPI);
+      $("[data-month-note]", calc).textContent = money(note);
       $("[data-month-assume]", calc).textContent = money(monthAssume);
       $("[data-month-new]", calc).textContent = money(monthNew);
+      var diff = monthNew - monthAssume;
+      $("[data-calc-save]", calc).textContent = diff > 0 ? "About " + money(Math.round(diff / 10) * 10) + " a month less than a new loan with the same cash down." : "";
+      if (e && !tracked) { tracked = true; track("calculator_use"); }
     };
     carry.addEventListener("input", run);
     carryRate.addEventListener("input", run);
@@ -155,30 +164,35 @@
   lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
 
-  /* CTA buttons pre-tick the matching interest */
-  var interestMap = { assume: "Loan details and fact sheet", agent: "Buy through the brokerage", offer: "Buy through the brokerage", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island", brokerage: "Buy through the brokerage" };
+  /* CTA buttons and guide links pick the matching request in the form */
+  var interestMap = { assume: "Loan details and fact sheet", agent: "Make an offer", offer: "Make an offer", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island", brokerage: "Make an offer" };
+  var pick = function (key) {
+    var want = interestMap[key], sel = $('.form select[name="interest"]');
+    if (!want || !sel) return;
+    sel.value = want;
+    if (key === "brokerage" || key === "offer" || key === "agent") { var b = $('.form input[name="brokerage"]'); if (b) b.checked = true; }
+  };
   $$("[data-cta]").forEach(function (a) {
     a.addEventListener("click", function () {
       track("cta_click", { location: a.dataset.cta });
-      var want = interestMap[a.dataset.interest];
-      if (!want) return;
-      $$('.form input[name="interest"]').forEach(function (c) { if (c.value === want) c.checked = true; });
+      pick(a.dataset.interest);
     });
   });
 
   /* Agents writing in for a client don't need the brokerage box */
   (function () {
-    var sel = document.querySelector('.form select[name="agent"]');
+    var sel = $('.form select[name="agent"]');
     if (!sel) return;
     sel.addEventListener("change", function () {
-      if (sel.value === "I'm an agent") document.querySelectorAll('.form input[name="interest"]').forEach(function (c) { if (c.value === "Buy through the brokerage") c.checked = false; });
+      var b = $('.form input[name="brokerage"]');
+      if (b && sel.value === "I'm an agent") b.checked = false;
     });
   })();
 
-  /* Guide pages link here as ?ask=<interest>&from=<guide>#contact: tick the box and note the page */
+  /* Guide pages link here as ?ask=<interest>&from=<guide>#contact */
   try {
-    var qs = new URLSearchParams(location.search), ask = interestMap[qs.get("ask")];
-    if (ask) $$('.form input[name="interest"]').forEach(function (c) { if (c.value === ask) c.checked = true; });
+    var qs = new URLSearchParams(location.search);
+    pick(qs.get("ask"));
     var from = (qs.get("from") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 40);
     if (from) {
       var gf = $("[data-form]"), h = document.createElement("input");
@@ -237,14 +251,23 @@
   var form = $("[data-form]"), status = $("[data-status]");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = form.elements.name, email = form.elements.email, phone = form.elements.phone;
+    var name = form.elements.name, contactEl = form.elements.contact;
     var bad = function (msg, el) { status.className = "form-status err"; status.textContent = msg; el.focus(); };
     if (!name.value.trim()) return bad("Add your name so the owner knows who to reply to.", name);
-    if (email.value && !email.validity.valid) return bad("Check the email address; it looks incomplete.", email);
-    var digits = phone.value.replace(/\D/g, "");
-    if (phone.value && digits.length < 7) return bad("Check the phone number; it looks incomplete.", phone);
-    if (!email.value && !digits) return bad("Add an email or a phone number so the owner can reach you.", email);
-    send(collect(form), status, form);
+    var c = contactEl.value.trim(), digits = c.replace(/\D/g, "");
+    var data = collect(form);
+    delete data.contact;
+    if (c.indexOf("@") > -1) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return bad("Check the email address; it looks incomplete.", contactEl);
+      data.email = c;
+    } else if (digits.length >= 7) {
+      data.phone = c;
+    } else {
+      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.", contactEl);
+    }
+    data.brokerage = data.brokerage ? "Yes, buy through the brokerage" : "No";
+    try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
+    send(data, status, form);
   });
 
   /* Delayed nudge: once per visitor, never on load, never after a lead */

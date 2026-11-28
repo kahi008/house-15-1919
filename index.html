@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/01-front.jpg">
-<link rel="stylesheet" href="styles.css?v=20261128r">
+<link rel="stylesheet" href="styles.css?v=20261128t">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,7 +142,8 @@
     </div>
 
     <div class="calc" data-calc hidden>
-      <h3>Run your own numbers</h3>
+      <h3>What you'd pay each month</h3>
+      <p class="calc-sub">The gap between the loan balance and the price is <b data-gap></b>. Slide to choose how much of it the seller finances. Your cash covers the rest.</p>
       <div class="calc-grid">
         <label>Seller financing
           <input type="range" min="0" max="200000" step="5000" value="100000" data-carry>
@@ -153,12 +154,15 @@
         </label>
       </div>
       <dl class="calc-out">
-        <div><dt>Assumed loan balance (approx.)</dt><dd data-bal></dd></div>
-        <div><dt>Cash at closing, before closing costs</dt><dd data-cash></dd></div>
-        <div><dt>Monthly: assumed loan + seller note</dt><dd data-month-assume></dd></div>
-        <div><dt>Same down payment, new loan at today's average</dt><dd data-month-new></dd></div>
+        <div><dt>Your cash at closing, before closing costs</dt><dd data-cash></dd></div>
+        <div><dt>Taken-over loan at 4.89% (about)</dt><dd data-month-loan></dd></div>
+        <div><dt>Seller note</dt><dd data-month-note></dd></div>
+        <div class="calc-total"><dt>Your monthly payment</dt><dd data-month-assume></dd></div>
+        <div><dt>Same cash down, new loan at today's average</dt><dd data-month-new></dd></div>
       </dl>
-      <p class="fine">Principal and interest only. The seller note is figured on a 30-year schedule for comparison; actual terms, including any balloon date, are negotiated. Taxes, insurance and road fee are extra. Estimates only, not a loan offer.</p>
+      <p class="calc-save" data-calc-save></p>
+      <p class="fine">Principal and interest only; taxes, insurance and the road fee are extra. The loan payment is estimated from the approximate <span data-bal></span> balance, and the servicer's statement shows the exact figure. The seller note is figured on a 30-year schedule for comparison; actual terms, including any balloon date, are negotiated. Estimates only, not a loan offer.</p>
+      <a class="btn" href="#contact" data-cta="calc" data-interest="assume">Get the exact loan numbers</a>
     </div>
 
     <h3 class="steps-h">How taking over the loan works</h3>
@@ -436,38 +440,33 @@
       <img class="contact-img" src="images/thumbs/24-balcony-view.jpg" alt="Mauna Kea above the treeline, seen from the top deck balcony" loading="lazy">
     </div>
     <form class="form" data-form novalidate>
-      <fieldset>
-        <legend>I'd like to</legend>
-        <label class="check"><input type="checkbox" name="interest" value="Live video tour"> take a live video tour</label>
-        <label class="check"><input type="checkbox" name="interest" value="In-person showing"> see it in person</label>
-        <label class="check"><input type="checkbox" name="interest" value="Buy through the brokerage" checked> buy through the brokerage (seller covers $1,000)</label>
-        <label class="check"><input type="checkbox" name="interest" value="Loan details and fact sheet"> get the loan numbers</label>
-        <label class="check"><input type="checkbox" name="interest" value="Second acre"> hear about the second acre</label>
-        <label class="check"><input type="checkbox" name="interest" value="Help with moving to the Big Island"> ask about moving to the Big Island</label>
-      </fieldset>
+      <label>I'd like to
+        <select name="interest">
+          <option value="Live video tour">take a live video tour</option>
+          <option value="In-person showing">see it in person</option>
+          <option value="Loan details and fact sheet">get the loan numbers</option>
+          <option value="Make an offer">make an offer</option>
+          <option value="Second acre">hear about the second acre</option>
+          <option value="Help with moving to the Big Island">ask about moving to the Big Island</option>
+          <option value="Question">ask something else</option>
+        </select>
+      </label>
       <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email"></label>
-      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      <p class="fine form-hint">Give an email, a phone number or both.</p>
-      <div class="form-row">
-        <label>Best time to reach you
-          <select name="when">
-            <option>As soon as possible</option>
-            <option>Later today</option>
-            <option>This week</option>
-            <option>Evenings or weekends</option>
-          </select>
-        </label>
-        <label>Reach me by
-          <select name="reach">
-            <option>Text</option>
-            <option>Phone call</option>
-            <option>Email</option>
-          </select>
-        </label>
-      </div>
+      <label>Phone or email<input name="contact" autocomplete="on" required></label>
+      <label>Best time for you
+        <select name="when">
+          <option>As soon as possible</option>
+          <option>Weekday mornings</option>
+          <option>Weekday afternoons</option>
+          <option>Evenings</option>
+          <option>Weekends</option>
+        </select>
+      </label>
+      <p class="fine form-hint">In your own time zone. The owner will work around it.</p>
+      <label class="check"><input type="checkbox" name="brokerage" value="Yes" checked> buy through the brokerage (seller covers $1,000)</label>
       <details class="more">
-        <summary>A few optional questions</summary>
+        <summary>Add a message or a few details (optional)</summary>
+        <label>Message<textarea name="message" rows="3"></textarea></label>
         <label>Do you have an agent?
           <select name="agent">
             <option value="">Choose one</option>
@@ -492,7 +491,6 @@
             <option>Over $200,000</option>
           </select>
         </label>
-        <label>Message<textarea name="message" rows="3"></textarea></label>
       </details>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Send</button>
@@ -539,7 +537,7 @@
   <p class="form-status" role="status" aria-live="polite" data-nudge-status></p>
 </aside>
 
-<script src="site.config.js?v=20261128r"></script>
-<script src="app.js?v=20261128r"></script>
+<script src="site.config.js?v=20261128t"></script>
+<script src="app.js?v=20261128t"></script>
 </body>
 </html>
