@@ -298,6 +298,6 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .sv-scarce { font-weight: 700; color: #fff; max-width: none; border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; }
 .potential { background: var(--paper); }
 .pot-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 8px; }
-@media (min-width: 900px) { .pot-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .pot-grid { grid-template-columns: repeat(2, 1fr); } }
 .pot { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 8px; }
 .pot:first-child { border-top: 4px solid var(--lehua); }
