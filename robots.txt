@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kahi008.github.io/house-15-1919/sitemap.xml
