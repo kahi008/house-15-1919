@@ -164,7 +164,6 @@
     var want = interestMap[key], sel = $('.form select[name="interest"]');
     if (!want || !sel) return;
     sel.value = want;
-    if (key === "brokerage" || key === "offer" || key === "agent") { var b = $('.form input[name="brokerage"]'); if (b) b.checked = true; }
   };
   $$("[data-cta]").forEach(function (a) {
     a.addEventListener("click", function () {
@@ -173,15 +172,6 @@
     });
   });
 
-  /* Agents writing in for a client don't need the brokerage box */
-  (function () {
-    var sel = $('.form select[name="agent"]');
-    if (!sel) return;
-    sel.addEventListener("change", function () {
-      var b = $('.form input[name="brokerage"]');
-      if (b && sel.value === "I'm an agent") b.checked = false;
-    });
-  })();
 
   /* Guide pages link here as ?ask=<interest>&from=<guide>#contact */
   try {
@@ -259,7 +249,6 @@
     } else {
       return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.", contactEl);
     }
-    data.brokerage = data.brokerage ? "Yes, buy through the brokerage" : "No";
     try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
     send(data, status, form);
   });

@@ -26,7 +26,6 @@
     a.addEventListener("click", function () {
       track("cta_click", { location: "guide-" + from });
       if (ask && map[ask]) form.elements.interest.value = map[ask];
-      if (ask === "offer" || ask === "brokerage") form.elements.brokerage.checked = true;
     });
   });
   $$('a[href="#ask"]').forEach(function (a) {
@@ -43,8 +42,6 @@
     }, { passive: true });
   }
 
-  var agent = form.elements.agent;
-  if (agent) agent.addEventListener("change", function () { if (agent.value === "I'm an agent") form.elements.brokerage.checked = false; });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -63,7 +60,6 @@
     } else {
       return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.", contactEl);
     }
-    data.brokerage = data.brokerage ? "Yes, buy through the brokerage" : "No";
     data.came_from_guide = from;
     try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
     if (!S.web3formsKey) { status.className = "form-status err"; status.textContent = "This preview isn't connected to email yet, so nothing was sent."; return; }

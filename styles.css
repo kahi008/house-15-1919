@@ -373,3 +373,5 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .nudge .fine { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
 .nudge .form-status:empty { display: none; }
 @media (max-width: 899px) { .nudge { max-height: calc(100vh - 24px); overflow-y: auto; } .sticky-cta.under-nudge { display: none; } }
+.form .form-note { margin: 0; font-size: .92rem; color: var(--muted); }
+.guide-cta .form .form-note { color: inherit; opacity: .85; }
