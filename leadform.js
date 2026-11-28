@@ -68,6 +68,7 @@
     if (!S.web3formsKey) { status.className = "form-status err"; status.textContent = "This preview isn't connected to email yet, so nothing was sent."; return; }
     status.className = "form-status";
     status.textContent = "Sending…";
+    if (typeof window.leadSource === "function") data = Object.assign(window.leadSource(), data);
     var payload = Object.assign({
       access_key: S.web3formsKey,
       subject: "House website: " + (data.interest || "new message") + " from " + (data.name || c) + " (" + from + " guide)",

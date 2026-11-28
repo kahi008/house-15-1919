@@ -24,4 +24,24 @@
     window.fbq("init", META_PIXEL_ID);
     window.fbq("track", "PageView");
   }
+
+  /* Remember which ad or search brought the visitor, so each lead says where it came from */
+  var src = null;
+  try { src = JSON.parse(window.sessionStorage.getItem("hp_src") || "null"); } catch (e) {}
+  if (!src) {
+    var q = new URLSearchParams(location.search), ref = document.referrer || "";
+    src = {
+      ad_source: q.get("utm_source") || (q.get("gclid") ? "google ads" : q.get("fbclid") ? "facebook" : (ref && ref.indexOf(location.hostname) < 0 ? ref.replace(/^https?:\/\//, "").split("/")[0] : "direct")),
+      ad_name: q.get("utm_content") || "",
+      ad_campaign: q.get("utm_campaign") || "",
+      ad_keyword: q.get("utm_term") || "",
+      landing_page: location.pathname
+    };
+    try { window.sessionStorage.setItem("hp_src", JSON.stringify(src)); } catch (e) {}
+  }
+  window.leadSource = function () {
+    var out = {};
+    Object.keys(src || {}).forEach(function (k) { if (src[k]) out[k] = String(src[k]).slice(0, 120); });
+    return out;
+  };
 })();

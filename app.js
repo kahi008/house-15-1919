@@ -221,6 +221,7 @@
     }
     statusEl.className = "form-status";
     statusEl.textContent = "Sending…";
+    if (typeof window.leadSource === "function") data = Object.assign(window.leadSource(), data);
     var payload = Object.assign({
       access_key: S.web3formsKey,
       subject: "House website: " + (data.interest || "new message") + " from " + (data.name || data.email || data.phone),
