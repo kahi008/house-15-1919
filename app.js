@@ -59,7 +59,7 @@
     put("gap", money(gap)); put("half", money(half)); put("half2", money(gap - half)); put("half3", money(gap - half));
     put("carry-rate", cr.toFixed(2)); put("mrate2", S.marketRate.toFixed(2)); put("rate", (S.assumableRate || 4.89).toFixed(2));
     put("month-loan", money(loanPI)); put("month-note", money(note));
-    put("month-assume", "about " + money(Math.round(monthAssume / 10) * 10));
+    put("month-assume", money(Math.round(monthAssume / 10) * 10));
     put("month-new", money(Math.round(monthNew / 10) * 10));
     var diff = Math.round(monthNew / 10) * 10 - Math.round(monthAssume / 10) * 10;
     put("calc-save", diff > 0 ? "About " + money(diff) + " a month less than a new loan with the same down payment." : "");
