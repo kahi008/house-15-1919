@@ -22,7 +22,8 @@ window.SITE = {
   // Contact form delivery. Free Web3Forms access key tied to the house email.
   web3formsKey: "ebda5fcd-73cc-429d-9e97-d25fcb842750",
 
-  mlsNumber: "",                // add once the MLS listing is live
+  mlsNumber: "735417",          // Big Island MLS (Hawaii Information Service), live Nov 28 2026
+  mlsNumberOahu: "202622611",   // HiCentral MLS
   listingBrokerage: "Nathalie Mullinix REALTY UNIVERSAL, Inc.",
 
   // Optional analytics. Leave blank until ads start.
