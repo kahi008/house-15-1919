@@ -34,19 +34,15 @@
     $("[data-market-rate]").textContent = S.marketRate.toFixed(2);
     $("[data-market-date]").textContent = S.marketRateDate || "this week";
     if (S.loanBalance && S.loanMonthsLeft) {
-      var n = S.loanMonthsLeft, d = pmt(S.loanBalance, S.marketRate, n) - pmt(S.loanBalance, S.assumableRate, n);
-      $("[data-hs-month]").textContent = money(Math.round(pmt(S.loanBalance, S.marketRate, n) / 10) * 10 - Math.round(pmt(S.loanBalance, S.assumableRate, n) / 10) * 10);
-      $("[data-hs-year]").textContent = money(Math.round((Math.round(pmt(S.loanBalance, S.marketRate, n) / 10) * 10 - Math.round(pmt(S.loanBalance, S.assumableRate, n) / 10) * 10) * 12 / 100) * 100);
-      $("[data-hs-total]").textContent = money(Math.round(d * n / 1000) * 1000);
-      $("[data-hs-years]").textContent = String(Math.round(n / 12 * 10) / 10);
-      var pNew = pmt(S.loanBalance, S.marketRate, n), pOld = pmt(S.loanBalance, S.assumableRate, n);
+      var n = S.loanMonthsLeft, r10 = function (x) { return Math.round(x / 10) * 10; };
+      var pNew = r10(pmt(S.loanBalance, S.marketRate, n)), pOld = r10(S.loanMonthlyPI || pmt(S.loanBalance, S.assumableRate, n)), d = pNew - pOld;
       var set = function (k, v) { $$("[data-" + k + "]").forEach(function (el) { el.textContent = v; }); };
+      set("hs-month", money(d)); set("hs-year", money(Math.round(d * 12 / 100) * 100));
+      set("hs-total", money(Math.round(d * n / 1000) * 1000)); set("hs-years", String(Math.round(n / 12 * 10) / 10));
       set("hs-bal", money(S.loanBalance)); set("hs-bal2", money(S.loanBalance));
       set("hs-mrate", S.marketRate.toFixed(2)); set("hs-rate", (S.assumableRate || 4.89).toFixed(2));
-      set("hs-new", money(Math.round(pNew / 10) * 10)); set("hs-old", money(Math.round(pOld / 10) * 10));
-      set("hs-month2", money(Math.round(pNew / 10) * 10 - Math.round(pOld / 10) * 10));
-      set("hs-year2", "about " + money(Math.round((Math.round(pNew / 10) * 10 - Math.round(pOld / 10) * 10) * 12 / 100) * 100) + " a year");
-      set("hs-months", String(n));
+      set("hs-new", money(pNew)); set("hs-old", money(pOld)); set("hs-month2", money(d));
+      set("hs-year2", "about " + money(Math.round(d * 12 / 100) * 100) + " a year"); set("hs-months", String(n));
       $("[data-house-save]").hidden = false;
     }
   }
