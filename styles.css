@@ -363,8 +363,8 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 
 /* Savings breakdown and broker pop-up (Nov 28) */
 .hs-math { display: grid; gap: 8px; margin: 14px 0 10px; max-width: 560px; }
-.hs-math div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.hs-math dt { color: var(--muted); }
+.hs-math div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #3A4441; padding-bottom: 6px; }
+.hs-math dt { color: #C9D3D0; }
 .hs-math dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hs-math .hs-diff dt { color: inherit; font-weight: 600; }
 .nudge label { display: grid; gap: 4px; font-weight: 500; font-size: .95rem; }
