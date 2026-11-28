@@ -327,3 +327,10 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .guide-photo { margin: 20px 0 12px; }
 .guide-photo img { width: 100%; height: auto; border-radius: var(--radius); background: var(--sky); }
 .guide-photo figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; }
+
+.bonus-compare { margin: 0 0 20px; display: grid; gap: 12px; }
+.bonus-compare div { padding: 14px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; }
+.bonus-compare .pick { background: rgba(255,255,255,.1); border-color: var(--lehua); }
+.bonus-compare dt { font-weight: 700; margin-bottom: 4px; }
+.bonus-compare dd { margin: 0; }
+.agent-nudge { margin: -4px 0 8px; font-size: .92rem; color: var(--fern); }

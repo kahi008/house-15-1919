@@ -156,7 +156,7 @@
   lb.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
 
   /* CTA buttons pre-tick the matching interest */
-  var interestMap = { assume: "Loan details and fact sheet", agent: "Make an offer through the partner agent", offer: "Make an offer through the partner agent", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island", brokerage: "Connect me with the listing brokerage" };
+  var interestMap = { assume: "Loan details and fact sheet", agent: "Buy through the brokerage", offer: "Buy through the brokerage", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island", brokerage: "Buy through the brokerage" };
   $$("[data-cta]").forEach(function (a) {
     a.addEventListener("click", function () {
       track("cta_click", { location: a.dataset.cta });
@@ -165,6 +165,17 @@
       $$('.form input[name="interest"]').forEach(function (c) { if (c.value === want) c.checked = true; });
     });
   });
+
+  /* No agent? Point them to the brokerage route and tick it */
+  (function () {
+    var sel = document.querySelector('.form select[name="agent"]'), note = document.querySelector("[data-agent-nudge]");
+    if (!sel || !note) return;
+    sel.addEventListener("change", function () {
+      var none = sel.value === "No";
+      note.hidden = !none;
+      if (none) document.querySelectorAll('.form input[name="interest"]').forEach(function (c) { if (c.value === "Buy through the brokerage") c.checked = true; });
+    });
+  })();
 
   /* Guide pages link here as ?ask=<interest>&from=<guide>#contact: tick the box and note the page */
   try {
