@@ -47,32 +47,45 @@
   if (S.loanBalance && loanPI && S.marketRate) {
     var calc = $("[data-calc]");
     calc.hidden = false;
-    var carry = $("[data-carry]", calc), carryRate = $("[data-carry-rate]", calc);
+    var down = $("[data-down]", calc), carry = $("[data-carry]", calc);
+    var carryRate = $("[data-carry-rate]", calc), lenderRate = $("[data-lender-rate]", calc);
     var gap = Math.max(0, S.price - S.loanBalance);
-    carry.max = String(Math.floor(gap / 5000) * 5000);
-    carry.value = String(Math.min(Number(carry.value), Number(carry.max)));
-    carryRate.value = S.sellerCarryRate || 6;
+    down.max = String(gap);
+    carryRate.value = S.sellerCarryRate || S.assumableRate || 4.89;
+    lenderRate.value = S.marketRate;
     $("[data-gap]", calc).textContent = money(gap);
     $("[data-bal]", calc).textContent = money(S.loanBalance);
+    $("[data-bal2]", calc).textContent = money(S.loanBalance);
+    $("[data-calc-price]", calc).textContent = money(S.price);
     var tracked = false;
     var run = function (e) {
-      var c = Number(carry.value), cr = Number(carryRate.value) || 0;
-      var cash = S.price - S.loanBalance - c;
-      var note = pmt(c, cr, 360);
-      var monthAssume = loanPI + note;
-      var monthNew = pmt(S.price - cash, S.marketRate, 360);
+      var d = Math.min(Number(down.value), gap), rest = gap - d;
+      var keepAll = e && e.target === down && Number(carry.value) >= Number(carry.max);
+      carry.max = String(rest);
+      if (keepAll || Number(carry.value) > rest) carry.value = String(rest);
+      carry.disabled = rest === 0;
+      var c = Math.min(Number(carry.value), rest), l = rest - c;
+      var cr = Number(carryRate.value) || 0, lr = Number(lenderRate.value) || 0;
+      var note = pmt(c, cr, 360), lend = pmt(l, lr, 360);
+      var monthAssume = loanPI + note + lend;
+      var monthNew = pmt(S.price - d, S.marketRate, 360);
+      var owed = S.loanBalance + c + l;
+      var blend = owed ? (S.loanBalance * (S.assumableRate || 4.89) + c * cr + l * lr) / owed : 0;
+      $("[data-down-out]", calc).textContent = money(d);
       $("[data-carry-out]", calc).textContent = money(c);
-      $("[data-cash]", calc).textContent = money(cash);
+      $("[data-lender-out]", calc).textContent = l > 0 ? "A lender would cover the other " + money(l) + "." : (rest ? "The seller covers all of it." : "Your down payment covers all of it.");
       $("[data-month-loan]", calc).textContent = money(loanPI);
       $("[data-month-note]", calc).textContent = money(note);
+      $("[data-month-lender]", calc).textContent = money(lend);
+      $("[data-lender-row]", calc).hidden = l === 0;
       $("[data-month-assume]", calc).textContent = money(monthAssume);
+      $("[data-blend]", calc).textContent = (Math.round(blend * 100) / 100).toFixed(2) + "%";
       $("[data-month-new]", calc).textContent = money(monthNew);
       var diff = monthNew - monthAssume;
-      $("[data-calc-save]", calc).textContent = diff > 0 ? "About " + money(Math.round(diff / 10) * 10) + " a month less than a new loan with the same cash down." : "";
+      $("[data-calc-save]", calc).textContent = diff > 0 ? "About " + money(Math.round(diff / 10) * 10) + " a month less than a new loan with the same down payment." : "";
       if (e && !tracked) { tracked = true; track("calculator_use"); }
     };
-    carry.addEventListener("input", run);
-    carryRate.addEventListener("input", run);
+    [down, carry, carryRate, lenderRate].forEach(function (el) { el.addEventListener("input", run); });
     run();
   }
 

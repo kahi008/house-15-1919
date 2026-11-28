@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/01-front.jpg">
-<link rel="stylesheet" href="styles.css?v=20261128u">
+<link rel="stylesheet" href="styles.css?v=20261128w">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -143,25 +143,36 @@
 
     <div class="calc" id="payment" data-calc hidden>
       <h3>What you'd pay each month</h3>
-      <p class="calc-sub">The gap between the loan balance and the price is <b data-gap></b>. Slide to choose how much of it the seller finances. Your cash covers the rest.</p>
+      <p class="calc-sub">The price is <b data-calc-price></b>. Taking over the loan covers about <b data-bal2></b>, which leaves <b data-gap></b> to cover with your down payment and financing. Slide to try a mix.</p>
       <div class="calc-grid">
-        <label>Seller financing
-          <input type="range" min="0" max="200000" step="5000" value="100000" data-carry>
-          <output data-carry-out></output>
+        <label>Your down payment
+          <input type="range" min="0" max="177000" step="1000" value="100000" data-down>
+          <output data-down-out></output>
         </label>
-        <label>Rate on the seller-financed part (%)
-          <input type="number" min="0" max="15" step="0.125" data-carry-rate>
+        <label>Of the rest, the seller finances
+          <input type="range" min="0" max="77000" step="1000" value="77000" data-carry>
+          <output data-carry-out></output>
+          <span class="calc-hint" data-lender-out></span>
+        </label>
+      </div>
+      <div class="calc-rates">
+        <label>Seller financing rate (%) <span class="opt">negotiable</span>
+          <input type="number" min="0" max="15" step="0.01" data-carry-rate>
+        </label>
+        <label>Lender second loan rate (%) <span class="opt">use your lender's quote</span>
+          <input type="number" min="0" max="15" step="0.125" data-lender-rate>
         </label>
       </div>
       <dl class="calc-out">
-        <div><dt>Your cash at closing, before closing costs</dt><dd data-cash></dd></div>
         <div><dt>Taken-over loan at 4.89% (approximate)</dt><dd data-month-loan></dd></div>
-        <div><dt>Seller note</dt><dd data-month-note></dd></div>
+        <div><dt>Seller financing</dt><dd data-month-note></dd></div>
+        <div data-lender-row><dt>Lender second loan</dt><dd data-month-lender></dd></div>
         <div class="calc-total"><dt>Your monthly payment</dt><dd data-month-assume></dd></div>
-        <div><dt>Same cash down, new loan at today's average</dt><dd data-month-new></dd></div>
+        <div><dt>Average rate on everything you borrow</dt><dd data-blend></dd></div>
+        <div><dt>Same down payment, new loan at today's average</dt><dd data-month-new></dd></div>
       </dl>
       <p class="calc-save" data-calc-save></p>
-      <p class="fine">Principal and interest only; taxes, insurance and the road fee are extra. The loan payment is approximate, on a balance of about <span data-bal></span>; the servicer's statement shows the exact figure. The seller note is figured on a 30-year schedule for comparison; actual terms, including any balloon date, are negotiated. Estimates only, not a loan offer.</p>
+      <p class="fine">Principal and interest only; taxes, insurance and the road fee are extra. The loan payment is approximate, on a balance of about <span data-bal></span>; the servicer's statement shows the exact figure. The owner is open to financing part of the gap; the amount, rate and terms, including any balloon date, are negotiated, and financing is figured on a 30-year schedule for comparison. Closing costs are extra. Estimates only, not a loan offer.</p>
       <a class="btn" href="#contact" data-cta="calc" data-interest="assume">Get the exact loan numbers</a>
     </div>
 
@@ -169,7 +180,7 @@
     <ol class="steps">
       <li><b>Make an offer that assumes the loan.</b> The price is paid by taking over the existing loan balance, plus your cash and, if you want it, a seller-financed second loan for part of the rest.</li>
       <li><b>Apply with the loan servicer.</b> They check your credit and income much like a new loan, counting both payments if you use seller financing. Once your application is complete, VA rules give the servicer 45 days to decide, with extensions for delays outside its control.</li>
-      <li><b>Cover the gap.</b> Your cash plus any seller note make up the difference between the loan balance and the price. The seller note sits behind the VA loan, and there's no cash back at closing. VA charges a 0.5% funding fee on the assumed balance unless you're exempt.</li>
+      <li><b>Cover the gap.</b> Your down payment plus any seller or lender financing make up the difference between the loan balance and the price. The seller note sits behind the VA loan, and there's no cash back at closing. VA charges a 0.5% funding fee on the assumed balance unless you're exempt.</li>
       <li><b>Close and keep the rate.</b> The 4.89% fixed rate and the remaining schedule carry over to you.</li>
     </ol>
     <p class="fine">Assumption is subject to approval by the loan servicer and VA. Veterans can substitute their own entitlement; non-veterans can assume too. Your own lender or advisor can confirm what you qualify for.</p>
@@ -536,7 +547,7 @@
   <p class="form-status" role="status" aria-live="polite" data-nudge-status></p>
 </aside>
 
-<script src="site.config.js?v=20261128u"></script>
-<script src="app.js?v=20261128v"></script>
+<script src="site.config.js?v=20261128w"></script>
+<script src="app.js?v=20261128w"></script>
 </body>
 </html>

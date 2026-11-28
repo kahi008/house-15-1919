@@ -353,3 +353,10 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .guide-cta .form { color: var(--lava); margin: 20px 0 16px; }
 .guide-cta .guide-cta-alt a { color: #fff; }
 .form .opt { font-weight: 400; color: var(--muted); }
+
+/* Calculator: down payment and financing split */
+@media (min-width: 700px) { .calc .calc-grid { grid-template-columns: 1fr 1fr; } }
+.calc-rates { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-bottom: 18px; }
+.calc .opt { font-weight: 400; color: #B9C4C1; }
+.calc-hint { font-size: .88rem; color: #B9C4C1; }
+.calc input[type=range]:disabled { opacity: .4; }
