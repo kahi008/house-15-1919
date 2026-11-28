@@ -193,13 +193,13 @@ section { padding: 72px 0; }
 
 /* Area */
 .area-fig { margin: 0; }
-.area-fig img { border-radius: var(--radius); width: 100%; }
+.area-fig img { border-radius: var(--radius); width: 100%; height: auto; }
 .area-fig figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 .near { padding-left: 1.1em; margin: 0 0 16px; }
 .area-photos { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); margin: 40px 0 36px; }
 @media (min-width: 700px) { .area-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .area-photos figure { margin: 0; min-width: 0; }
-.area-photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--sky); }
+.area-photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--sky); }
 .area-photos figcaption { font-size: .9rem; color: var(--muted); margin-top: 6px; }
 .area-cols { display: grid; gap: 8px 40px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .area-cols { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); } }
