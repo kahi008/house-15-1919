@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261128r">
+<link rel="stylesheet" href="../styles.css?v=20261128u">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +76,15 @@
       <img src="../images/23-aerial-ocean.jpg" alt="Aerial of the house and its acre looking toward the ocean" width="1600" height="900">
       <figcaption>The house on its acre, looking toward the ocean. Lot lines are approximate. <a href="../#photos">See all 24 photos of the house</a>.</figcaption>
     </figure>
+    <div class="glance">
+      <dl>
+        <div><dt>Price</dt><dd>$847,000</dd></div>
+        <div><dt>Home</dt><dd>4 bed, 2.5 bath, 3,072 sq ft</dd></div>
+        <div><dt>Land</dt><dd>1 acre in Keaau</dd></div>
+        <div><dt>Loan you can take over</dt><dd>4.89% fixed VA</dd></div>
+      </dl>
+      <p><a class="btn btn-small" href="#ask">Ask the owner</a> <a class="btn btn-small btn-ghost" href="../#payment">See your monthly payment</a></p>
+    </div>
     <p class="fine">Updated November 27, 2026. Sources are listed at the end.</p>
   </div>
 </header>
@@ -199,11 +208,68 @@
   </div>
 </section>
 
-<section class="guide-sec guide-cta">
+<section class="guide-sec guide-cta" id="ask">
   <div class="wrap guide-col">
     <h2>See an acre that's already set up</h2>
     <p>15-1919 9th Ave already answers the questions on this page: a 10,000-gallon catchment tank for water and storms, owned solar for power, a permitted garage and a landscaped acre on the coastal side of HPP, plus <a href="../va-loan/">a 4.89% VA loan you can take over</a>.</p>
-    <p><a class="btn" href="../?from=hawaiian-paradise-park#contact">Ask the owner</a> <a class="btn btn-ghost" href="../">See the house</a></p>
+    <form class="form" data-form data-from="hawaiian-paradise-park" novalidate>
+      <label>I'd like to
+        <select name="interest">
+          <option value="Live video tour" selected>take a live video tour</option>
+          <option value="In-person showing">see it in person</option>
+          <option value="Loan details and fact sheet">get the loan numbers</option>
+          <option value="Make an offer">make an offer</option>
+          <option value="Second acre">hear about the second acre</option>
+          <option value="Help with moving to the Big Island">ask about moving to the Big Island</option>
+          <option value="Question">ask something else</option>
+        </select>
+      </label>
+      <label>Phone or email<input name="contact" autocomplete="on" required></label>
+      <label>Your name <span class="opt">(optional)</span><input name="name" autocomplete="name"></label>
+      <label class="check"><input type="checkbox" name="brokerage" value="Yes" checked> buy through the brokerage (seller covers $1,000)</label>
+      <details class="more">
+        <summary>Add a best time, a message or a few details (optional)</summary>
+        <label>Best time for you <span class="opt">(your time zone)</span>
+          <select name="when">
+            <option value="">Any time</option>
+            <option>Weekday mornings</option>
+            <option>Weekday afternoons</option>
+            <option>Evenings</option>
+            <option>Weekends</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="3"></textarea></label>
+        <label>Do you have an agent?
+          <select name="agent">
+            <option value="">Choose one</option>
+            <option>No</option>
+            <option>Yes</option>
+            <option>I'm an agent</option>
+          </select>
+        </label>
+        <label>When are you hoping to buy?
+          <select name="timeline">
+            <option value="">Choose one</option>
+            <option>Within 3 months</option>
+            <option>3 to 6 months</option>
+            <option>Later or just looking</option>
+          </select>
+        </label>
+        <label>Cash you could put toward the purchase <span class="opt">(helps size the seller financing)</span>
+          <select name="cash">
+            <option value="">Prefer not to say</option>
+            <option>Under $100,000</option>
+            <option>$100,000 to $200,000</option>
+            <option>Over $200,000</option>
+          </select>
+        </label>
+      </details>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send</button>
+      <p class="form-status" role="status" aria-live="polite" data-status></p>
+      <p class="fine">A phone number or email is all the owner needs to reply, by text, call or email. Your details go only to the owner, and to the brokerage if you ask to buy through it.</p>
+    </form>
+    <p class="guide-cta-alt"><a href="../">Or see the house first</a></p>
   </div>
 </section>
 
@@ -239,5 +305,8 @@
     <p class="eho"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 3 2 14h4v15h20V14h4L16 3zm6 22H10v-9h12v9zm-9-7h6v2h-6v-2zm0 3h6v2h-6v-2z" fill="currentColor"/></svg> Equal Housing Opportunity</p>
   </div>
 </footer>
+<a class="sticky-cta" href="#ask" data-cta="guide-sticky">Ask the owner</a>
+<script src="../site.config.js?v=20261128u"></script>
+<script src="../leadform.js?v=20261128u"></script>
 </body>
 </html>

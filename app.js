@@ -223,7 +223,7 @@
     statusEl.textContent = "Sending…";
     var payload = Object.assign({
       access_key: S.web3formsKey,
-      subject: "House website: " + (data.interest || "new message") + " from " + (data.name || data.email),
+      subject: "House website: " + (data.interest || "new message") + " from " + (data.name || data.email || data.phone),
       from_name: "15-1919 9th Ave website"
     }, data);
     fetch("https://api.web3forms.com/submit", {
@@ -251,9 +251,8 @@
   var form = $("[data-form]"), status = $("[data-status]");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = form.elements.name, contactEl = form.elements.contact;
+    var contactEl = form.elements.contact;
     var bad = function (msg, el) { status.className = "form-status err"; status.textContent = msg; el.focus(); };
-    if (!name.value.trim()) return bad("Add your name so the owner knows who to reply to.", name);
     var c = contactEl.value.trim(), digits = c.replace(/\D/g, "");
     var data = collect(form);
     delete data.contact;

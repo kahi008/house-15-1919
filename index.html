@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/01-front.jpg">
-<link rel="stylesheet" href="styles.css?v=20261128t">
+<link rel="stylesheet" href="styles.css?v=20261128u">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,7 +90,7 @@
       <li><b>1</b> acre</li>
     </ul>
     <div class="hero-actions">
-      <a class="btn" href="#contact" data-cta="hero" data-interest="assume">Get the loan details</a>
+      <a class="btn" href="#payment" data-cta="hero">See your monthly payment</a>
       <a class="btn btn-ghost" href="#contact" data-cta="hero-tour" data-interest="video">Book a live video tour</a>
     </div>
   </div>
@@ -141,7 +141,7 @@
       <p class="fine">Estimate of principal and interest on the loan's remaining balance, which is less than the price. Confirm the exact payoff with the loan servicer.</p>
     </div>
 
-    <div class="calc" data-calc hidden>
+    <div class="calc" id="payment" data-calc hidden>
       <h3>What you'd pay each month</h3>
       <p class="calc-sub">The gap between the loan balance and the price is <b data-gap></b>. Slide to choose how much of it the seller finances. Your cash covers the rest.</p>
       <div class="calc-grid">
@@ -155,13 +155,13 @@
       </div>
       <dl class="calc-out">
         <div><dt>Your cash at closing, before closing costs</dt><dd data-cash></dd></div>
-        <div><dt>Taken-over loan at 4.89% (about)</dt><dd data-month-loan></dd></div>
+        <div><dt>Taken-over loan at 4.89% (approximate)</dt><dd data-month-loan></dd></div>
         <div><dt>Seller note</dt><dd data-month-note></dd></div>
         <div class="calc-total"><dt>Your monthly payment</dt><dd data-month-assume></dd></div>
         <div><dt>Same cash down, new loan at today's average</dt><dd data-month-new></dd></div>
       </dl>
       <p class="calc-save" data-calc-save></p>
-      <p class="fine">Principal and interest only; taxes, insurance and the road fee are extra. The loan payment is estimated from the approximate <span data-bal></span> balance, and the servicer's statement shows the exact figure. The seller note is figured on a 30-year schedule for comparison; actual terms, including any balloon date, are negotiated. Estimates only, not a loan offer.</p>
+      <p class="fine">Principal and interest only; taxes, insurance and the road fee are extra. The loan payment is approximate, on a balance of about <span data-bal></span>; the servicer's statement shows the exact figure. The seller note is figured on a 30-year schedule for comparison; actual terms, including any balloon date, are negotiated. Estimates only, not a loan offer.</p>
       <a class="btn" href="#contact" data-cta="calc" data-interest="assume">Get the exact loan numbers</a>
     </div>
 
@@ -435,14 +435,14 @@
   <div class="wrap two">
     <div>
       <h2 id="contact-h">Tour it, make an offer or ask a question</h2>
-      <p>Tell us what you'd like and the best way to reach you. The owner reads every message and replies within a day.</p>
+      <p>Leave a phone number or email and the owner replies within a day, by text, call or email.</p>
       <p><b>Buy through our brokerage.</b> Keep "buy through the brokerage" ticked and we'll pass your details to <span data-brokerage>Nathalie Mullinix REALTY UNIVERSAL, Inc.</span>, who'll write your offer with you. The seller puts $1,000 toward your closing costs to cover its fee.</p>
       <img class="contact-img" src="images/thumbs/24-balcony-view.jpg" alt="Mauna Kea above the treeline, seen from the top deck balcony" loading="lazy">
     </div>
     <form class="form" data-form novalidate>
       <label>I'd like to
         <select name="interest">
-          <option value="Live video tour">take a live video tour</option>
+          <option value="Live video tour" selected>take a live video tour</option>
           <option value="In-person showing">see it in person</option>
           <option value="Loan details and fact sheet">get the loan numbers</option>
           <option value="Make an offer">make an offer</option>
@@ -451,21 +451,20 @@
           <option value="Question">ask something else</option>
         </select>
       </label>
-      <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Phone or email<input name="contact" autocomplete="on" required></label>
-      <label>Best time for you
-        <select name="when">
-          <option>As soon as possible</option>
-          <option>Weekday mornings</option>
-          <option>Weekday afternoons</option>
-          <option>Evenings</option>
-          <option>Weekends</option>
-        </select>
-      </label>
-      <p class="fine form-hint">In your own time zone. The owner will work around it.</p>
+      <label>Your name <span class="opt">(optional)</span><input name="name" autocomplete="name"></label>
       <label class="check"><input type="checkbox" name="brokerage" value="Yes" checked> buy through the brokerage (seller covers $1,000)</label>
       <details class="more">
-        <summary>Add a message or a few details (optional)</summary>
+        <summary>Add a best time, a message or a few details (optional)</summary>
+        <label>Best time for you <span class="opt">(your time zone)</span>
+          <select name="when">
+            <option value="">Any time</option>
+            <option>Weekday mornings</option>
+            <option>Weekday afternoons</option>
+            <option>Evenings</option>
+            <option>Weekends</option>
+          </select>
+        </label>
         <label>Message<textarea name="message" rows="3"></textarea></label>
         <label>Do you have an agent?
           <select name="agent">
@@ -495,7 +494,7 @@
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Send</button>
       <p class="form-status" role="status" aria-live="polite" data-status></p>
-      <p class="fine">Your details go only to the owner, and to the brokerage if you ask to buy through it. They're used only to answer you.</p>
+      <p class="fine">A phone number or email is all the owner needs to reply, by text, call or email. Your details go only to the owner, and to the brokerage if you ask to buy through it.</p>
     </form>
   </div>
 </section>
@@ -537,7 +536,7 @@
   <p class="form-status" role="status" aria-live="polite" data-nudge-status></p>
 </aside>
 
-<script src="site.config.js?v=20261128t"></script>
-<script src="app.js?v=20261128t"></script>
+<script src="site.config.js?v=20261128u"></script>
+<script src="app.js?v=20261128u"></script>
 </body>
 </html>

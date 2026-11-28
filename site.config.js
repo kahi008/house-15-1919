@@ -10,7 +10,7 @@ window.SITE = {
   // Fill these in to turn on the full payment calculator.
   loanBalance: 670000,          // approximate unpaid principal (Kahi, Nov 27 2026)
   loanMonthsLeft: 310,          // 30-yr loan from about Sept 2022
-  loanMonthlyPI: null,          // current principal + interest payment, e.g. 2970
+  loanMonthlyPI: 3800,          // approximate principal + interest (Kahi, Nov 28 2026); replace with the statement figure
   sellerCarryRate: null,        // e.g. 6.0  (leave null to show "negotiable")
 
   // Seller credit at closing for buyers represented by the preferred brokerage.

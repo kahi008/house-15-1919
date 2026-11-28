@@ -341,3 +341,15 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .bonus-compare dd { margin: 0; }
 .agent-nudge { margin: -4px 0 8px; font-size: .92rem; color: var(--fern); }
 @media (max-width: 520px) { .topbar { gap: 10px; padding: 10px 12px; } .nav-guides { margin-right: 0; } .topbar .btn-small { padding: 0 12px; font-size: .88rem; } }
+
+/* Guide pages: house at a glance and the on-page form */
+.glance { display: grid; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 4px 0 16px; }
+.glance dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; }
+@media (min-width: 700px) { .glance dl { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+.glance dt { font-size: .82rem; color: var(--muted); }
+.glance dd { margin: 0; font-weight: 700; }
+.glance p { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.guide-cta { scroll-margin-top: 64px; }
+.guide-cta .form { color: var(--lava); margin: 20px 0 16px; }
+.guide-cta .guide-cta-alt a { color: #fff; }
+.form .opt { font-weight: 400; color: var(--muted); }
