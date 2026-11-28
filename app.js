@@ -156,7 +156,7 @@
   lb.addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); tx = null; });
 
   /* CTA buttons pre-tick the matching interest */
-  var interestMap = { assume: "Loan details and fact sheet", agent: "Make an offer through the partner agent", offer: "Make an offer through the partner agent", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island" };
+  var interestMap = { assume: "Loan details and fact sheet", agent: "Make an offer through the partner agent", offer: "Make an offer through the partner agent", acre: "Second acre", showing: "In-person showing", video: "Live video tour", moving: "Help with moving to the Big Island", brokerage: "Connect me with the listing brokerage" };
   $$("[data-cta]").forEach(function (a) {
     a.addEventListener("click", function () {
       track("cta_click", { location: a.dataset.cta });
