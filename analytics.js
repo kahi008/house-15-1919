@@ -25,6 +25,16 @@
     window.fbq("track", "PageView");
   }
 
+  /* Microsoft Clarity: heat maps and session replays (project "My Hawaii Dream Home") */
+  var CLARITY_ID = "zldupywu0n";
+  if (CLARITY_ID) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  }
+
   /* Remember which ad or search brought the visitor, so each lead says where it came from */
   var src = null;
   try { src = JSON.parse(window.sessionStorage.getItem("hp_src") || "null"); } catch (e) {}
