@@ -81,8 +81,8 @@
           if (!n || seen[n]) return;
           var vh = window.innerHeight, need = Math.min(e.boundingClientRect.height, vh) * 0.5;
           if (e.isIntersecting && e.intersectionRect.height >= need) {
-            timers[n] = setTimeout(function () { seen[n] = 1; send("section_read", { section: n, page: page }); }, 3000);
-          } else { clearTimeout(timers[n]); }
+            if (!timers[n]) timers[n] = setTimeout(function () { seen[n] = 1; send("section_read", { section: n, page: page }); }, 3000);
+          } else { clearTimeout(timers[n]); timers[n] = 0; }
         });
       }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
       Array.prototype.forEach.call(document.querySelectorAll("main section, body > section, section[id]"), function (s) { io.observe(s); });
