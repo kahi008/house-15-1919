@@ -44,4 +44,65 @@
     Object.keys(src || {}).forEach(function (k) { if (src[k]) out[k] = String(src[k]).slice(0, 120); });
     return out;
   };
+  /* On-page behavior, sent to GA4 as events. GA4 ties each event to the visit's
+     source (utm_source / utm_content from the ad link, or gclid for Google Ads),
+     so each ad can be compared on what its visitors read and clicked. */
+  var send = function (name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  };
+  var onReady = function (fn) {
+    if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn);
+  };
+  onReady(function () {
+    var page = location.pathname;
+
+    /* How far down the page they got: 25, 50, 75 and 100 percent, once each */
+    var marks = [25, 50, 75, 100], hit = {};
+    var onScroll = function () {
+      var h = document.documentElement, max = h.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.round((window.scrollY / max) * 100) : 100;
+      marks.forEach(function (m) {
+        if (pct >= m && !hit[m]) { hit[m] = 1; send("scroll_depth", { percent: m, page: page }); }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    /* Which sections they actually read: half of it on screen for 3 seconds */
+    if ("IntersectionObserver" in window) {
+      var seen = {}, timers = {};
+      var nameOf = function (el) {
+        if (el.id) return el.id;
+        var h = el.querySelector("h2");
+        return h ? h.textContent.trim().slice(0, 60) : "";
+      };
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var n = nameOf(e.target);
+          if (!n || seen[n]) return;
+          if (e.isIntersecting) {
+            timers[n] = setTimeout(function () { seen[n] = 1; send("section_read", { section: n, page: page }); }, 3000);
+          } else { clearTimeout(timers[n]); }
+        });
+      }, { threshold: 0.5 });
+      Array.prototype.forEach.call(document.querySelectorAll("main section, body > section, section[id]"), function (s) { io.observe(s); });
+    }
+
+    /* Started filling in a form (first field touched), once per form */
+    Array.prototype.forEach.call(document.querySelectorAll("form"), function (f) {
+      var started = false;
+      f.addEventListener("focusin", function () {
+        if (started) return; started = true;
+        send("form_start_custom", { form: f.hasAttribute("data-nudge-form") ? "popup" : (f.getAttribute("data-from") || "contact"), page: page });
+      });
+    });
+
+    /* Every link and button click, with its label, so we can see what people tap */
+    document.addEventListener("click", function (ev) {
+      var el = ev.target.closest && ev.target.closest("a, button, summary");
+      if (!el) return;
+      var label = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      var href = el.getAttribute("href") || "";
+      send("tap", { label: label, target: href.slice(0, 100), page: page });
+    }, true);
+  });
 })();
