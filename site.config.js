@@ -11,7 +11,7 @@ window.SITE = {
   loanBalance: 670000,          // approximate unpaid principal (Kahi, Nov 27 2026)
   loanMonthsLeft: 310,          // 30-yr loan from about Sept 2022
   loanMonthlyPI: 3800,          // approximate principal + interest (Kahi, Nov 28 2026); replace with the statement figure
-  sellerCarryRate: 4.89,        // starting point shown in the calculator; negotiable (Kahi, Nov 28 2026)
+  sellerCarryRate: 4.8,         // base-case owner financing rate; negotiable (Kahi, Nov 28 2026). The base case on the home page is written out in index.html
 
   // Seller credit at closing for buyers represented by the preferred brokerage.
   buyerBonus: {

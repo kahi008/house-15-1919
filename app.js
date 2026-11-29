@@ -33,37 +33,6 @@
     $("[data-market-block]").hidden = false;
     $("[data-market-rate]").textContent = S.marketRate.toFixed(2);
     $("[data-market-date]").textContent = S.marketRateDate || "this week";
-    if (S.loanBalance && S.loanMonthsLeft) {
-      var n = S.loanMonthsLeft, r10 = function (x) { return Math.round(x / 10) * 10; };
-      var pNew = r10(pmt(S.loanBalance, S.marketRate, n)), pOld = r10(S.loanMonthlyPI || pmt(S.loanBalance, S.assumableRate, n)), d = pNew - pOld;
-      var set = function (k, v) { $$("[data-" + k + "]").forEach(function (el) { el.textContent = v; }); };
-      set("hs-month", money(d)); set("hs-year", money(Math.round(d * 12 / 100) * 100));
-      set("hs-total", money(Math.round(d * n / 1000) * 1000)); set("hs-years", String(Math.round(n / 12 * 10) / 10));
-      set("hs-bal", money(S.loanBalance)); set("hs-bal2", money(S.loanBalance));
-      set("hs-mrate", S.marketRate.toFixed(2)); set("hs-rate", (S.assumableRate || 4.89).toFixed(2));
-      set("hs-new", money(pNew)); set("hs-old", money(pOld)); set("hs-month2", money(d));
-      set("hs-year2", "about " + money(Math.round(d * 12 / 100) * 100) + " a year"); set("hs-months", String(n));
-      $("[data-house-save]").hidden = false;
-    }
-  }
-
-  /* Payment example: half the gap down, half financed, all at the assumable rate. No inputs, on purpose. */
-  var loanPI = S.loanMonthlyPI || (S.loanBalance && S.loanMonthsLeft ? pmt(S.loanBalance, S.assumableRate || 4.89, S.loanMonthsLeft) : 0);
-  if (S.loanBalance && loanPI && S.marketRate) {
-    var calc = $("[data-calc]");
-    var gap = Math.max(0, S.price - S.loanBalance), half = Math.round(gap / 2 / 500) * 500;
-    var cr = S.sellerCarryRate || S.assumableRate || 4.89;
-    var note = pmt(gap - half, cr, 360), monthAssume = loanPI + note, monthNew = pmt(S.price - half, S.marketRate, 360);
-    var put = function (k, v) { $$("[data-" + k + "]", calc).forEach(function (el) { el.textContent = v; }); };
-    put("calc-price", money(S.price)); put("bal", money(S.loanBalance)); put("bal2", money(S.loanBalance));
-    put("gap", money(gap)); put("half", money(half)); put("half2", money(gap - half)); put("half3", money(gap - half));
-    put("carry-rate", cr.toFixed(2)); put("mrate2", S.marketRate.toFixed(2)); put("rate", (S.assumableRate || 4.89).toFixed(2));
-    put("month-loan", money(loanPI)); put("month-note", money(note));
-    put("month-assume", money(Math.round(monthAssume / 10) * 10));
-    put("month-new", money(Math.round(monthNew / 10) * 10));
-    var diff = Math.round(monthNew / 10) * 10 - Math.round(monthAssume / 10) * 10;
-    put("calc-save", diff > 0 ? "About " + money(diff) + " a month less than a new loan with the same down payment." : "");
-    calc.hidden = false;
   }
 
   /* Buyer credit amount */

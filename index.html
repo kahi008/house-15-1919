@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/01-front.jpg">
-<link rel="stylesheet" href="styles.css?v=20261128za">
+<link rel="stylesheet" href="styles.css?v=20261129a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,36 +136,25 @@
       </div>
     </div>
 
-    <div class="per100" data-house-save hidden>
-      <p>Taking over this loan saves about <b data-hs-month></b> a month: about <b data-hs-year></b> a year, and about <b data-hs-total></b> over the <span data-hs-years></span> years left on it, compared with a new loan at today's average. <a href="va-loan/">See how it works</a>.</p>
-      <dl class="hs-math">
-        <div><dt>The same <span data-hs-bal></span> as a new loan at <span data-hs-mrate></span>%</dt><dd data-hs-new></dd></div>
-        <div><dt>Taking over this loan at <span data-hs-rate></span>%</dt><dd data-hs-old></dd></div>
-        <div class="hs-diff"><dt>You save each month</dt><dd data-hs-month2></dd></div>
-        <div><dt>Times 12 months</dt><dd data-hs-year2></dd></div>
-      </dl>
-      <p class="fine">Both payments are principal and interest on the loan's remaining balance of about <span data-hs-bal2></span>, paid off over the same <span data-hs-months></span> months left on it. That balance is less than the price. Confirm the exact payoff with the loan servicer.</p>
-    </div>
-
-    <div class="calc" id="payment" data-calc hidden>
-      <h3>What you'd pay each month</h3>
-      <p class="calc-sub">Here's one example. The price is <b data-calc-price></b>, and taking over the loan covers about <b data-bal2></b>. That leaves <b data-gap></b>, split in half: <b data-half></b> as your down payment and <b data-half2></b> as seller financing or a lender's second loan.</p>
+    <div class="calc offer" id="payment">
+      <h3>The base case</h3>
+      <p class="calc-sub">One way the numbers can work. All of it is open to negotiation.</p>
       <dl class="calc-out">
-        <div><dt>Taken-over loan at <span data-rate></span>% (approximate)</dt><dd data-month-loan></dd></div>
-        <div><dt><span data-half3></span> seller or lender financing at <span data-carry-rate></span>%</dt><dd data-month-note></dd></div>
-        <div class="calc-total"><dt>Your monthly payment (approximate)</dt><dd data-month-assume></dd></div>
-        <div><dt>Same down payment, new loan at today's <span data-mrate2></span>%</dt><dd data-month-new></dd></div>
+        <div><dt>Price</dt><dd>$847,000</dd></div>
+        <div><dt>Loan you take over, at 4.89% (approximate balance)</dt><dd>$670,000</dd></div>
+        <div><dt>Your down payment</dt><dd>$88,500</dd></div>
+        <div><dt>Owner financing, at 4.8%</dt><dd>$88,500</dd></div>
+        <div class="calc-total"><dt>Monthly payment (approximate)</dt><dd>$4,264</dd></div>
       </dl>
-      <p class="calc-save" data-calc-save></p>
-      <p class="fine">Example only. The gap can be covered with any mix of cash, seller financing and a lender's second loan. The financing rate is negotiable and could run from about 4.89% to 7.2%; this example holds it at 4.89% over 30 years. Principal and interest only: taxes, insurance, the road fee and closing costs are extra. The loan payment is approximate, on a balance of about <span data-bal></span>; the servicer's statement shows the exact figure. Not a loan offer.</p>
+      <p class="fine">That's about $3,800 a month on the loan you take over plus about $464 on the owner financing, figured over 30 years. Principal and interest only; taxes, insurance and closing costs are extra. This is an example, open to negotiation. Owner financing needs a down payment and is subject to lender rules, approval and qualification. Not a loan offer.</p>
       <a class="btn" href="#contact" data-cta="calc" data-interest="assume">Get the exact numbers</a>
     </div>
 
     <h3 class="steps-h">How taking over the loan works</h3>
     <ol class="steps">
-      <li><b>Make an offer that assumes the loan.</b> The price is paid by taking over the existing loan balance, plus your cash and, if you want it, a seller-financed second loan for part of the rest.</li>
-      <li><b>Apply with the loan servicer.</b> They check your credit and income much like a new loan, counting both payments if you use seller financing. Once your application is complete, VA rules give the servicer 45 days to decide, with extensions for delays outside its control.</li>
-      <li><b>Cover the gap.</b> Your down payment plus any seller or lender financing make up the difference between the loan balance and the price. The seller note sits behind the VA loan, and there's no cash back at closing. VA charges a 0.5% funding fee on the assumed balance unless you're exempt.</li>
+      <li><b>Make an offer that assumes the loan.</b> The price is paid by taking over the existing loan balance, plus your down payment and, if you want it, owner financing for part of the rest.</li>
+      <li><b>Apply with the loan servicer.</b> They check your credit and income much like a new loan, counting both payments if you use owner financing. Once your application is complete, VA rules give the servicer 45 days to decide, with extensions for delays outside its control.</li>
+      <li><b>Cover the gap.</b> Your down payment and any owner financing make up the difference between the loan balance and the price. The seller note sits behind the VA loan, and there's no cash back at closing. VA charges a 0.5% funding fee on the assumed balance unless you're exempt.</li>
       <li><b>Close and keep the rate.</b> The 4.89% fixed rate and the remaining schedule carry over to you.</li>
     </ol>
     <p class="fine">Assumption is subject to approval by the loan servicer and VA. Veterans can substitute their own entitlement; non-veterans can assume too. Your own lender or advisor can confirm what you qualify for.</p>
@@ -539,7 +528,7 @@
   <p class="fine">Your details go only to the owner and Nathalie.</p>
 </aside>
 
-<script src="site.config.js?v=20261128z"></script>
-<script src="app.js?v=20261128zb"></script>
+<script src="site.config.js?v=20261129a"></script>
+<script src="app.js?v=20261129a"></script>
 </body>
 </html>

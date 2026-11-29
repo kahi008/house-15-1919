@@ -375,3 +375,5 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 @media (max-width: 899px) { .nudge { max-height: calc(100vh - 24px); overflow-y: auto; } .sticky-cta.under-nudge { display: none; } }
 .form .form-note { margin: 0; font-size: .92rem; color: var(--muted); }
 .guide-cta .form .form-note { color: inherit; opacity: .85; }
+.calc.offer .calc-out dd { white-space: nowrap; }
+.calc.offer .calc-total dd { font-size: 1.6rem; }
