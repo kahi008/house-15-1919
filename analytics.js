@@ -67,7 +67,7 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    /* Which sections they actually read: half of it on screen for 3 seconds */
+    /* Which sections they actually read: at least half the screen (or half the section) for 3 seconds */
     if ("IntersectionObserver" in window) {
       var seen = {}, timers = {};
       var nameOf = function (el) {
@@ -79,11 +79,12 @@
         entries.forEach(function (e) {
           var n = nameOf(e.target);
           if (!n || seen[n]) return;
-          if (e.isIntersecting) {
+          var vh = window.innerHeight, need = Math.min(e.boundingClientRect.height, vh) * 0.5;
+          if (e.isIntersecting && e.intersectionRect.height >= need) {
             timers[n] = setTimeout(function () { seen[n] = 1; send("section_read", { section: n, page: page }); }, 3000);
           } else { clearTimeout(timers[n]); }
         });
-      }, { threshold: 0.5 });
+      }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
       Array.prototype.forEach.call(document.querySelectorAll("main section, body > section, section[id]"), function (s) { io.observe(s); });
     }
 
