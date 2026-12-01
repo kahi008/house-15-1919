@@ -405,3 +405,4 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .grid li.vt-card span { font-size: .9rem; opacity: .9; }
 .grid li.vt-card button:focus-visible { outline: 3px solid var(--lehua); outline-offset: 2px; }
 .sticky-cta.under-ask { display: none; }
+.ask label[hidden] { display: none; }
