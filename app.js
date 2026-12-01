@@ -265,7 +265,7 @@
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var load = function (n) {
       var im = $("img", slides[n]);
-      if (im && im.getAttribute("data-src")) { im.src = im.getAttribute("data-src"); im.setAttribute("data-src", ""); }
+      if (im && im.getAttribute("data-src")) { if (im.getAttribute("data-srcset")) { im.srcset = im.getAttribute("data-srcset"); im.setAttribute("data-srcset", ""); } im.src = im.getAttribute("data-src"); im.setAttribute("data-src", ""); }
     };
     var dots = slides.map(function (sl, n) {
       var b = document.createElement("button");
