@@ -301,6 +301,11 @@
     if (reduce) setPaused(true);
     root.addEventListener("focusin", function () { hold = true; stop(); });
     root.addEventListener("focusout", function () { hold = false; start(); });
+    var box = $("[data-slides]", root);
+    if (box) box.addEventListener("click", function (e) {
+      if (e.target.closest("a, button")) return;
+      go(i + 1); start();
+    });
     var x0 = null;
     root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     root.addEventListener("touchend", function (e) {
