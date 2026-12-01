@@ -72,7 +72,10 @@
       var h = document.documentElement, max = h.scrollHeight - window.innerHeight;
       var pct = max > 0 ? Math.round((window.scrollY / max) * 100) : 100;
       marks.forEach(function (m) {
-        if (pct >= m && !hit[m]) { hit[m] = 1; send("scroll_depth", { percent: m, page: page }); }
+        if (pct >= m && !hit[m]) {
+          hit[m] = 1; send("scroll_depth", { percent: m, page: page });
+          if (m === 50 && typeof window.fbq === "function") window.fbq("trackCustom", "Read50", { page: page });
+        }
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -98,12 +101,32 @@
       Array.prototype.forEach.call(document.querySelectorAll("main section, body > section, section[id]"), function (s) { io.observe(s); });
     }
 
+    /* Serious readers: 30 and 60 seconds of active time (tab in view and the visitor
+       scrolled, tapped or typed in the last 15 seconds). Sent to GA4 and to Meta as
+       custom events, so ads can be judged on readers and shown again to them. */
+    var active = 0, lastAct = Date.now(), fired = {};
+    var poke = function () { lastAct = Date.now(); };
+    ["scroll", "touchstart", "pointerdown", "keydown", "mousemove"].forEach(function (t) { window.addEventListener(t, poke, { passive: true }); });
+    var tick = setInterval(function () {
+      if (document.hidden || Date.now() - lastAct > 15000) return;
+      active += 1;
+      [30, 60].forEach(function (sec) {
+        if (active >= sec && !fired[sec]) {
+          fired[sec] = 1;
+          send("engaged_reader", { seconds: sec, page: page });
+          if (typeof window.fbq === "function") window.fbq("trackCustom", "EngagedReader" + sec, { page: page });
+          if (window.clarity) window.clarity("set", "engaged", String(sec));
+        }
+      });
+      if (fired[60]) clearInterval(tick);
+    }, 1000);
+
     /* Started filling in a form (first field touched), once per form */
     Array.prototype.forEach.call(document.querySelectorAll("form"), function (f) {
       var started = false;
       f.addEventListener("focusin", function () {
         if (started) return; started = true;
-        send("form_start_custom", { form: f.hasAttribute("data-nudge-form") ? "popup" : (f.getAttribute("data-from") || "contact"), page: page });
+        send("form_start_custom", { form: f.hasAttribute("data-nudge-form") ? "popup" : f.hasAttribute("data-ask-form") ? "ask" : (f.getAttribute("data-from") || "contact"), page: page });
       });
     });
 

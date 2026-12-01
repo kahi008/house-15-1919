@@ -38,6 +38,16 @@
   /* Buyer credit amount */
   if (S.buyerBonus && S.buyerBonus.amountText) $$("[data-bonus-amount]").forEach(function (el) { el.textContent = S.buyerBonus.amountText; });
 
+  /* Photos the visitor chose to look at (hero flips and the photo viewer). After the 5th,
+     offer the video tour once per visit. Set up further down, once the sheet exists. */
+  var photosSeen = {}, onFifthPhoto = null;
+  var notePhoto = function (key) {
+    if (photosSeen[key]) return;
+    photosSeen[key] = 1;
+    if (Object.keys(photosSeen).length === 5 && onFifthPhoto) onFifthPhoto();
+    if (sticky) onScroll();
+  };
+
   /* Gallery */
   var PHOTOS = [
     ["01-front", "out", "Front of the house", true],
@@ -83,6 +93,12 @@
     b.appendChild(img);
     li.appendChild(b);
     grid.appendChild(li);
+    if (i === 4) {
+      var vc = document.createElement("li");
+      vc.className = "vt-card";
+      vc.innerHTML = '<button type="button" data-ask-open="video"><b>See the whole house on video</b><span>The owner walks you through it live, at a time that suits you.</span></button>';
+      grid.appendChild(vc);
+    }
   });
   var counts = { all: PHOTOS.length, out: 0, in: 0, view: 0 };
   PHOTOS.forEach(function (p) { counts[p[1]]++; });
@@ -97,18 +113,19 @@
 
   /* Lightbox */
   var lb = $("[data-lightbox]"), lbImg = $("[data-lb-img]"), lbCap = $("[data-lb-cap]"), cur = 0, lastFocus = null;
-  var visible = function () { return $$("li", grid).filter(function (li) { return !li.hidden; }).map(function (li) { return Number(li.firstChild.dataset.index); }); };
+  var visible = function () { return $$("li", grid).filter(function (li) { return !li.hidden && !li.classList.contains("vt-card"); }).map(function (li) { return Number(li.firstChild.dataset.index); }); };
   var show = function (i) {
     cur = i;
     lbImg.src = "images/" + PHOTOS[i][0] + ".jpg";
     lbImg.alt = PHOTOS[i][2];
     var v = visible();
     lbCap.textContent = PHOTOS[i][2] + "  (" + (v.indexOf(i) + 1) + " of " + v.length + ")";
+    notePhoto(PHOTOS[i][0]);
   };
   var step = function (d) { var v = visible(), k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); };
   var open = function (i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $("[data-lb-close]").focus(); track("photo_open", { photo: PHOTOS[i][0] }); };
   var close = function () { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
-  grid.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) open(Number(b.dataset.index)); });
+  grid.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.dataset.index !== undefined) open(Number(b.dataset.index)); });
   $("[data-lb-close]").addEventListener("click", close);
   $("[data-lb-prev]").addEventListener("click", function () { step(-1); });
   $("[data-lb-next]").addEventListener("click", function () { step(1); });
@@ -154,7 +171,7 @@
   /* Sticky mobile CTA appears after the hero, hides near the form */
   var sticky = $(".sticky-cta"), hero = $(".hero"), contact = $("#contact");
   var onScroll = function () {
-    var pastHero = hero.getBoundingClientRect().bottom < 0;
+    var pastHero = window.scrollY > 240 || Object.keys(photosSeen).length > 1;
     var atForm = contact.getBoundingClientRect().top < window.innerHeight * 0.9;
     sticky.classList.toggle("show", pastHero && !atForm);
   };
@@ -185,7 +202,7 @@
         statusEl.className = "form-status ok";
         statusEl.textContent = form && form.dataset.nudgeForm !== undefined ? "Sent. We'll pass it to Nathalie, and you'll hear back within a day." : "Sent. The owner will get back to you within a day.";
         if (form) form.reset();
-        track("generate_lead", { form: form && form.dataset.nudgeForm !== undefined ? "popup" : "contact" });
+        track("generate_lead", { form: form && form.dataset.nudgeForm !== undefined ? "popup" : form && form.dataset.askForm !== undefined ? "ask-" + (form.dataset.mode || "video") : "contact" });
         store.set("hp_lead", "1");
       } else { throw new Error("fail"); }
     }).catch(function () {
@@ -228,6 +245,7 @@
   var showNudge = function () {
     if (nudgeShown || visit.get("hp_broker") || store.get("hp_lead")) return;
     if (!lb.hidden) return;
+    if (!ask.hidden || visit.get("hp_ask")) return;
     if (contact.getBoundingClientRect().top < window.innerHeight) return;
     nudgeShown = true; visit.set("hp_broker", "1"); nudge.hidden = false; sticky.classList.add("under-nudge"); track("popup_shown");
   };
@@ -267,11 +285,12 @@
       var im = $("img", slides[n]);
       if (im && im.getAttribute("data-src")) { if (im.getAttribute("data-srcset")) { im.srcset = im.getAttribute("data-srcset"); im.setAttribute("data-srcset", ""); } im.src = im.getAttribute("data-src"); im.setAttribute("data-src", ""); }
     };
+    var saw = function () { notePhoto("hero-0"); notePhoto("hero-" + i); };
     var dots = slides.map(function (sl, n) {
       var b = document.createElement("button");
       b.type = "button";
       b.setAttribute("aria-label", "Show photo " + (n + 1) + " of " + slides.length);
-      b.addEventListener("click", function () { go(n); start(); });
+      b.addEventListener("click", function () { go(n); start(); saw(); });
       dotsBox.appendChild(b);
       return b;
     });
@@ -289,8 +308,8 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() { stop(); if (!reduce && !userPaused && !hold) timer = setInterval(function () { go(i + 1); }, 6000); }
     dots[0].setAttribute("aria-current", "true");
-    $("[data-prev]", root).addEventListener("click", function () { go(i - 1); start(); });
-    $("[data-next]", root).addEventListener("click", function () { go(i + 1); start(); });
+    $("[data-prev]", root).addEventListener("click", function () { go(i - 1); start(); saw(); });
+    $("[data-next]", root).addEventListener("click", function () { go(i + 1); start(); saw(); });
     function setPaused(p) {
       userPaused = p;
       pauseBtn.setAttribute("aria-pressed", p ? "true" : "false");
@@ -304,19 +323,73 @@
     var box = $("[data-slides]", root);
     if (box) box.addEventListener("click", function (e) {
       if (e.target.closest("a, button")) return;
-      go(i + 1); start();
+      go(i + 1); start(); saw();
     });
     var x0 = null;
     root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     root.addEventListener("touchend", function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); start(); }
+      if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); start(); saw(); }
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
     window.addEventListener("load", function () { load(1); });
     start();
   })();
+
+  /* Video tour / Ask the owner sheet */
+  var ask = $("[data-ask]"), aForm = $("[data-ask-form]"), aStatus = $("[data-ask-status]");
+  var MODES = {
+    video: { h: "See the whole house on video", p: "Leave a phone number or email, and the owner will set up a video walkthrough at a time that suits you.", interest: "Live video tour", btn: "Set up my video tour", q: false },
+    ask: { h: "Ask the owner", p: "Questions about the house, the 4.89% loan or the area? Leave a phone number or email, and the owner will get back to you within a day.", interest: "Question", btn: "Send to the owner", q: true }
+  };
+  var openAsk = function (mode, why) {
+    var m = MODES[mode] || MODES.video;
+    aForm.dataset.mode = mode;
+    $("[data-ask-h]").textContent = m.h;
+    $("[data-ask-p]").textContent = m.p;
+    aForm.elements.interest.value = m.interest;
+    $("[data-ask-btn]").textContent = m.btn;
+    $("[data-ask-q]").hidden = !m.q;
+    aStatus.textContent = ""; aStatus.className = "form-status";
+    hideNudge();
+    ask.hidden = false; sticky.classList.add("under-ask");
+    visit.set("hp_ask", "1");
+    track("ask_shown", { mode: mode, trigger: why || "tap" });
+    if (why !== "auto") { var f = aForm.elements[m.q ? "message" : "contact"]; if (f) f.focus(); }
+  };
+  var closeAsk = function () { ask.hidden = true; sticky.classList.remove("under-ask"); };
+  $("[data-ask-close]").addEventListener("click", closeAsk);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ask.hidden) closeAsk(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-ask-open]");
+    if (!t) return;
+    e.preventDefault();
+    openAsk(t.dataset.askOpen, "tap");
+  });
+  onFifthPhoto = function () {
+    if (store.get("hp_lead") || visit.get("hp_vtour")) return;
+    visit.set("hp_vtour", "1");
+    setTimeout(function () { if (ask.hidden) openAsk("video", "auto"); }, 1500);
+  };
+  aForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var el = aForm.elements.contact, c = el.value.trim(), digits = c.replace(/\D/g, "");
+    var bad = function (msg) { aStatus.className = "form-status err"; aStatus.textContent = msg; el.focus(); };
+    var data = collect(aForm);
+    delete data.contact;
+    if (c.indexOf("@") > -1) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return bad("Check the email address; it looks incomplete.");
+      data.email = c;
+    } else if (digits.length >= 7) {
+      data.phone = c;
+    } else {
+      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.");
+    }
+    try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
+    data.form = aForm.dataset.mode === "ask" ? "Ask the owner bar" : "Video tour box";
+    send(data, aStatus, aForm);
+  });
 
   if (S.marketRate) $$("[data-market-inline]").forEach(function (el) { el.textContent = S.marketRate.toFixed(2); });
 })();

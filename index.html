@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="images/hero/01-front-1600.webp" imagesrcset="images/hero/01-front-800.webp 800w, images/hero/01-front-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261201a">
+<link rel="stylesheet" href="styles.css?v=20261201d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,7 +46,7 @@
   }
 }
 </script>
-<script src="/analytics.js?v=20261129e"></script>
+<script src="/analytics.js?v=20261201d"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -517,7 +517,7 @@
   </div>
 </footer>
 
-<a class="sticky-cta" href="#contact" data-cta="sticky" data-interest="assume">Ask about the 4.89% loan</a>
+<a class="sticky-cta" href="#contact" data-cta="sticky" data-interest="question" data-ask-open="ask">Ask the owner a question</a>
 
 <div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lb-close" data-lb-close aria-label="Close">×</button>
@@ -525,6 +525,21 @@
   <figure><img data-lb-img alt=""><figcaption data-lb-cap></figcaption></figure>
   <button class="lb-next" data-lb-next aria-label="Next photo">›</button>
 </div>
+
+<aside class="nudge ask" data-ask hidden role="dialog" aria-labelledby="ask-h">
+  <button class="nudge-x" type="button" data-ask-close aria-label="Close">×</button>
+  <h2 id="ask-h" data-ask-h>See the whole house on video</h2>
+  <p data-ask-p>Leave a phone number or email, and the owner will set up a video walkthrough at a time that suits you.</p>
+  <form data-ask-form novalidate>
+    <input type="hidden" name="interest" value="Live video tour">
+    <label data-ask-q hidden><span>Your question <span class="opt">(optional)</span></span><textarea name="message" rows="2"></textarea></label>
+    <label>Phone or email<input name="contact" autocomplete="on" required></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" data-ask-btn>Set up my video tour</button>
+  </form>
+  <p class="form-status" role="status" aria-live="polite" data-ask-status></p>
+  <p class="fine">Goes only to the owner.</p>
+</aside>
 
 <aside class="nudge" data-nudge hidden role="dialog" aria-labelledby="nudge-h">
   <button class="nudge-x" type="button" data-nudge-close aria-label="Close">×</button>
@@ -549,6 +564,6 @@
 </aside>
 
 <script src="site.config.js?v=20261201b"></script>
-<script src="app.js?v=20261201c"></script>
+<script src="app.js?v=20261201d"></script>
 </body>
 </html>
