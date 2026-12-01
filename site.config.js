@@ -7,11 +7,8 @@ window.SITE = {
   marketRate: 7.21,             // Freddie Mac PMMS 30-yr fixed
   marketRateDate: "Nov 25, 2026",
 
-  // Fill these in to turn on the full payment calculator.
-  loanBalance: 670000,          // approximate unpaid principal (Kahi, Nov 27 2026)
-  loanMonthsLeft: 310,          // 30-yr loan from about Sept 2022
-  loanMonthlyPI: 3800,          // approximate principal + interest (Kahi, Nov 28 2026); replace with the statement figure
-  sellerCarryRate: 4.8,         // base-case owner financing rate; negotiable (Kahi, Nov 28 2026). The base case on the home page is written out in index.html
+  // Base-case down payment for the public savings example. The loan balance stays off the site (Kahi, Dec 1 2026).
+  exampleDown: 88500,
 
   // Seller credit at closing for buyers represented by the preferred brokerage.
   buyerBonus: {

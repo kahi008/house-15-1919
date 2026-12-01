@@ -7,7 +7,7 @@
   if (S.marketRate) setAll("[data-sv-market]", String(S.marketRate));
   if (S.marketRateDate) setAll("[data-sv-date]", S.marketRateDate);
   var box = document.querySelector("[data-savings]");
-  var bal = S.loanBalance, months = S.loanMonthsLeft, a = S.assumableRate, m = S.marketRate;
+  var bal = S.price && S.exampleDown ? S.price - S.exampleDown : 0, months = 360, a = S.assumableRate, m = S.marketRate;
   if (!box || !bal || !months || !a || !m) return;
   var pay = function (rate) { var i = rate / 1200; return bal * i / (1 - Math.pow(1 + i, -months)); };
   var diff = pay(m) - pay(a);
