@@ -69,6 +69,23 @@
   ];
   var indexOf = function (key) { for (var n = 0; n < PHOTOS.length; n++) if (PHOTOS[n][0] === key) return n; return 0; };
   var thumb = function (key) { return "images/thumbs/" + key + ".jpg"; };
+  /* Sized AVIF and WebP copies live in images/w/ as key-480, key-800, key-1200 and key-<full width>;
+     the JPGs above stay as the fallback for browsers that take neither */
+  var FULLW = {"01-front": 1600, "02-mauna-kea-view-aerial": 1448, "03-front-straight": 1534, "04-side": 1534, "05-gate-driveway": 1535, "06-entry": 1537, "07-living": 1536, "08-family-room": 1536, "09-dining": 1536, "10-kitchen": 1535, "11-kitchen-2": 1536, "12-lanai": 1535, "13-primary-bedroom": 1448, "14-bedroom-2": 1535, "15-bath": 1536, "16-bedroom-3": 1447, "17-bedroom-4": 1536, "18-bedroom-5": 1536, "19-bath-2": 1536, "20-laundry": 1537, "21-aerial-lot": 1600, "22-aerial-lot-2": 1600, "23-aerial-ocean": 1600, "24-balcony-view": 1448, "puna-coast": 1280};
+  var srcset = function (key, ext) {
+    return [480, 800, 1200, FULLW[key]].filter(function (w) { return w && w <= FULLW[key] && (w === FULLW[key] || w < FULLW[key] * 0.9); })
+      .map(function (w) { return "images/w/" + key + "-" + w + "." + ext + " " + w + "w"; }).join(", ");
+  };
+  var picture = function (img, key, sizes) {
+    var pic = document.createElement("picture");
+    ["avif", "webp"].forEach(function (ext) {
+      var s = document.createElement("source");
+      s.type = "image/" + ext; s.srcset = srcset(key, ext); s.sizes = sizes;
+      pic.appendChild(s);
+    });
+    pic.appendChild(img);
+    return pic;
+  };
 
   /* Top gallery: the first five come from the page; the rest join the phone strip */
   var gal = $("[data-gal]"), galCount = $("[data-gal-count]");
@@ -79,7 +96,7 @@
     b.type = "button"; b.className = "gal-item"; b.dataset.photo = p[0];
     var im = document.createElement("img");
     im.src = thumb(p[0]); im.alt = p[2]; im.loading = "lazy"; im.decoding = "async"; im.width = 720; im.height = 405;
-    b.appendChild(im); gal.appendChild(b);
+    b.appendChild(picture(im, p[0], "100vw")); gal.appendChild(b);
   });
   var galItems = $$(".gal-item", gal);
   var galAt = function () { return Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth)); };
@@ -108,8 +125,9 @@
     b.type = "button"; b.dataset.index = i;
     b.setAttribute("aria-label", "Open photo: " + p[2]);
     var img = document.createElement("img");
-    img.src = thumb(p[0]); img.alt = p[2]; img.loading = "lazy"; img.decoding = "async";
-    b.appendChild(img); li.appendChild(b); grid.appendChild(li);
+    img.src = thumb(p[0]); img.alt = p[2]; img.loading = "lazy"; img.decoding = "async"; img.width = 720; img.height = 405;
+    b.appendChild(picture(img, p[0], p[3] ? "(min-width: 1200px) 590px, (min-width: 720px) 50vw, 100vw" : "(min-width: 1200px) 290px, (min-width: 720px) 25vw, 50vw"));
+    li.appendChild(b); grid.appendChild(li);
   });
   var counts = { all: PHOTOS.length, out: 0, in: 0, view: 0 };
   PHOTOS.forEach(function (p) { counts[p[1]]++; });
@@ -124,10 +142,13 @@
   grid.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) openLb(Number(b.dataset.index), "grid"); });
 
   /* Lightbox */
-  var lb = $("[data-lightbox]"), lbImg = $("[data-lb-img]"), lbCap = $("[data-lb-cap]"), cur = 0, lastFocus = null, lbList = null;
+  var lb = $("[data-lightbox]"), lbImg = $("[data-lb-img]"), lbAvif = $("[data-lb-avif]"), lbWebp = $("[data-lb-webp]"), lbCap = $("[data-lb-cap]"), cur = 0, lastFocus = null, lbList = null;
   var gridVisible = function () { return $$("li", grid).filter(function (li) { return !li.hidden; }).map(function (li) { return Number(li.firstChild.dataset.index); }); };
   var showLb = function (i) {
     cur = i;
+    var LB_SIZES = "(min-width: 1232px) 1200px, 100vw";
+    if (lbAvif) { lbAvif.sizes = LB_SIZES; lbAvif.srcset = srcset(PHOTOS[i][0], "avif"); }
+    if (lbWebp) { lbWebp.sizes = LB_SIZES; lbWebp.srcset = srcset(PHOTOS[i][0], "webp"); }
     lbImg.src = "images/" + PHOTOS[i][0] + ".jpg";
     lbImg.alt = PHOTOS[i][2];
     lbCap.textContent = PHOTOS[i][2] + "  (" + (lbList.indexOf(i) + 1) + " of " + lbList.length + ")";

@@ -1,14 +1,22 @@
 /* Site analytics: Google Analytics 4 and the Meta pixel.
    IDs live here so every page, including guides, loads the same tags. */
 (function () {
+  /* Third-party tags download after the page has loaded, so they never compete with the photos and text.
+     Their command queues (gtag, fbq, clarity) are set up right away, so nothing sent before then is lost. */
+  var afterLoad = function (fn) {
+    if (document.readyState === "complete") setTimeout(fn, 0);
+    else window.addEventListener("load", function () { setTimeout(fn, 0); });
+  };
   var GA4_ID = "G-ZVZDC6PYSN";   // GA4 property "myhawaiidreamhome.com", stream "House website"
   var META_PIXEL_ID = "1153046920535074"; // Meta dataset "myhawaiidreamhome.com site", portfolio My Hawaii Dream Home
 
   if (GA4_ID) {
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
-    document.head.appendChild(s);
+    afterLoad(function () {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+      document.head.appendChild(s);
+    });
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
@@ -19,7 +27,7 @@
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
-      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      afterLoad(function () { t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); });
     }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", META_PIXEL_ID);
     window.fbq("track", "PageView");
@@ -30,8 +38,10 @@
   if (CLARITY_ID) {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      afterLoad(function () {
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      });
     })(window, document, "clarity", "script", CLARITY_ID);
   }
 
