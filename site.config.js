@@ -24,7 +24,7 @@ window.SITE = {
   listingBrokerage: "Nathalie Mullinix REALTY UNIVERSAL, Inc.",
 
   // Business number for the Text buttons. Leave empty to hide them (never the owner's personal cell).
-  businessPhone: "",
+  businessPhone: "(808) 796-5007",
 
   // Analytics IDs live in analytics.js.
 };
