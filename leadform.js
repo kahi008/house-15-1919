@@ -58,7 +58,7 @@
     } else if (digits.length >= 7) {
       data.phone = c;
     } else {
-      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.", contactEl);
+      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so Kahi can reach you.", contactEl);
     }
     data.came_from_guide = from;
     try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
@@ -76,7 +76,7 @@
       .then(function (j) {
         if (!(j && j.success)) throw new Error("fail");
         status.className = "form-status ok";
-        status.textContent = "Sent. The owner will get back to you within a day.";
+        status.textContent = "Sent. Kahi will get back to you within a day.";
         form.reset();
         track("generate_lead", { form: "guide", guide: from });
         try { window.localStorage.setItem("hp_lead", "1"); } catch (err) {}

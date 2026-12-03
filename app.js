@@ -96,7 +96,7 @@
     if (i === 4) {
       var vc = document.createElement("li");
       vc.className = "vt-card";
-      vc.innerHTML = '<button type="button" data-ask-open="video"><b>See the whole house on video</b><span>The owner walks you through it live, at a time that suits you.</span></button>';
+      vc.innerHTML = '<button type="button" data-ask-open="video"><b>See the whole house on video</b><span>Kahi walks you through it live, at a time that suits you.</span></button>';
       grid.appendChild(vc);
     }
   });
@@ -200,7 +200,7 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.success) {
         statusEl.className = "form-status ok";
-        statusEl.textContent = form && form.dataset.nudgeForm !== undefined ? "Sent. We'll pass it to Nathalie, and you'll hear back within a day." : "Sent. The owner will get back to you within a day.";
+        statusEl.textContent = form && form.dataset.nudgeForm !== undefined ? "Sent. We'll pass it to Nathalie, and you'll hear back within a day." : "Sent. Kahi will get back to you within a day.";
         if (form) form.reset();
         track("generate_lead", { form: form && form.dataset.nudgeForm !== undefined ? "popup" : form && form.dataset.askForm !== undefined ? "ask-" + (form.dataset.mode || "video") : "contact" });
         store.set("hp_lead", "1");
@@ -229,7 +229,7 @@
     } else if (digits.length >= 7) {
       data.phone = c;
     } else {
-      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.", contactEl);
+      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so Kahi can reach you.", contactEl);
     }
     try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
     send(data, status, form);
@@ -340,8 +340,8 @@
   /* Video tour / Ask the owner sheet */
   var ask = $("[data-ask]"), aForm = $("[data-ask-form]"), aStatus = $("[data-ask-status]");
   var MODES = {
-    video: { h: "See the whole house on video", p: "Leave a phone number or email, and the owner will set up a video walkthrough at a time that suits you.", interest: "Live video tour", btn: "Set up my video tour", q: false },
-    ask: { h: "Ask the owner", p: "Questions about the house, the 4.89% loan or the area? Leave a phone number or email, and the owner will get back to you within a day.", interest: "Question", btn: "Send to the owner", q: true }
+    video: { h: "See the whole house on video", p: "Leave a phone number or email, and Kahi will set up a video walkthrough at a time that suits you.", interest: "Live video tour", btn: "Set up my video tour", q: false },
+    ask: { h: "Ask a question", p: "Questions about the house, the 4.89% loan or the area? Leave a phone number or email, and Kahi will get back to you within a day.", interest: "Question", btn: "Send my question", q: true }
   };
   var openAsk = function (mode, why) {
     var m = MODES[mode] || MODES.video;
@@ -384,7 +384,7 @@
     } else if (digits.length >= 7) {
       data.phone = c;
     } else {
-      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.");
+      return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so Kahi can reach you.");
     }
     try { data.time_zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (err) {}
     data.form = aForm.dataset.mode === "ask" ? "Ask the owner bar" : "Video tour box";
