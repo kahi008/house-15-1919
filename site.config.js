@@ -23,5 +23,8 @@ window.SITE = {
   mlsNumberOahu: "202622611",   // HiCentral MLS
   listingBrokerage: "Nathalie Mullinix REALTY UNIVERSAL, Inc.",
 
+  // Business number for the Text buttons. Leave empty to hide them (never the owner's personal cell).
+  businessPhone: "",
+
   // Analytics IDs live in analytics.js.
 };
