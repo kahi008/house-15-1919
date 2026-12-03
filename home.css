@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 /* Home page, builder-style listing layout.
    Layout: photo mosaic on top, then a two-column page (details left, sticky tour card right);
    on phones one column with a sticky Get info / Tour dock. */
