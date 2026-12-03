@@ -185,7 +185,7 @@
     var bad = function (msg) { statusEl.className = "form-status err"; statusEl.textContent = msg; el.focus(); return null; };
     if (c.indexOf("@") > -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) ? { email: c } : bad("Check the email address; it looks incomplete.");
     if (d.length >= 7) return { phone: c };
-    return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so the owner can reach you.");
+    return bad(c ? "Check the phone number or email; it looks incomplete." : "Add a phone number or email so Kahi can reach you.");
   };
   var send = function (form, statusEl, label, okText) {
     var who = readContact(form, statusEl); if (!who) return;
@@ -215,14 +215,14 @@
   };
 
   var form = $("[data-form]"), status = $("[data-status]");
-  form.addEventListener("submit", function (e) { e.preventDefault(); send(form, status, "contact", "Sent. The owner will get back to you within a day."); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(form, status, "contact", "Sent. Kahi will get back to you within a day."); });
 
   /* Tour and question sheet: opens only when tapped */
   var wrap = $("[data-sheet-wrap]"), sForm = $("[data-sheet-form]"), sStatus = $("[data-sheet-status]");
   var tourSet = $("[data-mode-tour]"), infoSet = $("[data-mode-info]"), sheetFocus = null;
   var MODES = {
-    tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and the owner will set a time with you.", btn: "Request my tour", ok: "Sent. The owner will reach out within a day to set a time." },
-    info: { h: "Ask the owner", p: "Questions about the house, the 4.89% loan or the area? The owner replies within a day.", btn: "Send my question", ok: "Sent. The owner will get back to you within a day." }
+    tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and Kahi will set a time with you.", btn: "Request my tour", ok: "Sent. Kahi will reach out within a day to set a time." },
+    info: { h: "Ask a question", p: "Questions about the house, the 4.89% loan or the area? Kahi replies within a day.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day." }
   };
   var mode = "tour";
   var openSheet = function (m, opts) {
