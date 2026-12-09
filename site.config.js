@@ -1,6 +1,6 @@
 /* Everything the owner may need to change lives here. */
 window.SITE = {
-  price: 847000,
+  price: 798000,
   assumableRate: 4.89,          // VA loan note rate, percent
 
   // Today's average 30-year fixed rate (Freddie Mac PMMS). Update weekly-ish.
@@ -8,7 +8,7 @@ window.SITE = {
   marketRateDate: "Nov 25, 2026",
 
   // Base-case down payment for the public savings example. The loan balance stays off the site (Kahi, Dec 1 2026).
-  exampleDown: 88500,
+  exampleDown: 79800,
 
   // Seller credit at closing for buyers represented by the preferred brokerage.
   buyerBonus: {

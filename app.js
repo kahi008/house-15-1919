@@ -23,7 +23,7 @@
   };
 
   /* Config-driven text */
-  $$("[data-price]").forEach(function (el) { el.textContent = money(S.price || 847000); });
+  $$("[data-price]").forEach(function (el) { el.textContent = money(S.price || 798000); });
   $$("[data-rate]").forEach(function (el) { el.textContent = (S.assumableRate || 4.89).toFixed(2); });
   $$("[data-brokerage]").forEach(function (el) { if (S.listingBrokerage) el.textContent = S.listingBrokerage; });
   if (S.mlsNumber) $$("[data-mls]").forEach(function (el) { el.textContent = " Big Island MLS #" + S.mlsNumber + (S.mlsNumberOahu ? ", HiCentral MLS #" + S.mlsNumberOahu : ""); });
