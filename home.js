@@ -18,7 +18,7 @@
 
   /* Config-driven text */
   $$("[data-price]").forEach(function (el) { el.textContent = money(S.price || 798000); });
-  $$("[data-rate]").forEach(function (el) { el.textContent = (S.assumableRate || 4.89).toFixed(2); });
+  $$("[data-rate]").forEach(function (el) { el.textContent = String(S.assumableRate || 4.875); });
   $$("[data-brokerage]").forEach(function (el) { if (S.listingBrokerage) el.textContent = S.listingBrokerage; });
   if (S.exampleDown) $$("[data-down]").forEach(function (el) { el.textContent = money(S.exampleDown); });
   if (S.mlsNumber) $$("[data-mls]").forEach(function (el) { el.textContent = " Big Island MLS #" + S.mlsNumber + (S.mlsNumberOahu ? ", HiCentral MLS #" + S.mlsNumberOahu : ""); });
@@ -243,7 +243,7 @@
   var tourSet = $("[data-mode-tour]"), infoSet = $("[data-mode-info]"), sheetFocus = null;
   var MODES = {
     tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and Kahi will set a time with you.", btn: "Request my tour", ok: "Sent. Kahi will reach out within a day to set a time." },
-    info: { h: "Ask a question", p: "Questions about the house, the 4.89% loan or the area? Kahi replies within a day.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day." }
+    info: { h: "Ask a question", p: "Questions about the house, the 4.875% loan or the area? Kahi replies within a day.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day." }
   };
   var mode = "tour";
   var openSheet = function (m, opts) {

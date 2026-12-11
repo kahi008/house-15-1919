@@ -1,7 +1,7 @@
 /* Everything the owner may need to change lives here. */
 window.SITE = {
   price: 798000,
-  assumableRate: 4.89,          // VA loan note rate, percent
+  assumableRate: 4.875,          // VA loan note rate, percent
 
   // Today's average 30-year fixed rate (Freddie Mac PMMS). Update weekly-ish.
   marketRate: 7.21,             // Freddie Mac PMMS 30-yr fixed

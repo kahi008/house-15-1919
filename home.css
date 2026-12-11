@@ -133,6 +133,10 @@ b { font-weight: 700; }
 .addr { color: var(--ink-2); margin-bottom: 14px; }
 .addr a { font-weight: 700; margin-left: 6px; }
 .price { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.6rem); font-weight: 800; margin: 0; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.value-est { margin: -4px 0 8px; color: var(--ink-2); font-size: .95rem; }
+.value-est b { color: var(--ink); }
+.value-est small { display: block; font-size: .8rem; }
+.side-value { margin: 2px 0 0; color: var(--ink-2); font-size: .9rem; }
 .monthly { margin: 0 0 12px; }
 .monthly a { text-decoration: none; }
 .monthly b { color: var(--brand); }
