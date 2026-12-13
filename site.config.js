@@ -4,7 +4,7 @@ window.SITE = {
   assumableRate: 4.875,          // VA loan note rate, percent
 
   // Today's average 30-year fixed rate (Freddie Mac PMMS). Update weekly-ish.
-  marketRate: 7.21,             // Freddie Mac PMMS 30-yr fixed
+  marketRate: null,          // was 7.21 (Nov 25); comparison removed Dec 13 (stale, review)             // Freddie Mac PMMS 30-yr fixed
   marketRateDate: "Nov 25, 2026",
 
   // Round amount financed for the public savings example. No down payment figure anywhere public (Kahi, Dec 12 2026); loan balance stays off the site.
