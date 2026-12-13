@@ -20,7 +20,6 @@
   $$("[data-price]").forEach(function (el) { el.textContent = money(S.price || 798000); });
   $$("[data-rate]").forEach(function (el) { el.textContent = String(S.assumableRate || 4.875); });
   $$("[data-brokerage]").forEach(function (el) { if (S.listingBrokerage) el.textContent = S.listingBrokerage; });
-  if (S.exampleDown) $$("[data-down]").forEach(function (el) { el.textContent = money(S.exampleDown); });
   if (S.mlsNumber) $$("[data-mls]").forEach(function (el) { el.textContent = " Big Island MLS #" + S.mlsNumber + (S.mlsNumberOahu ? ", HiCentral MLS #" + S.mlsNumberOahu : ""); });
   if (S.buyerBonus && S.buyerBonus.amountText) $$("[data-bonus-amount]").forEach(function (el) { el.textContent = S.buyerBonus.amountText; });
   if (S.marketRate) {
@@ -291,12 +290,11 @@
     }
   } catch (err) {}
 
-  /* Phone dock: shows once the price has scrolled away, hides at the form */
-  var dock = $("[data-dock]"), summary = $(".summary"), contact = $("#contact");
+  /* Phone dock: Call and Text show from the first screen (most visitors never scroll), and hide at the form */
+  var dock = $("[data-dock]"), contact = $("#contact");
   var onScroll = function () {
-    var past = summary.getBoundingClientRect().bottom < 0;
     var atForm = contact.getBoundingClientRect().top < window.innerHeight && contact.getBoundingClientRect().bottom > 0;
-    dock.classList.toggle("show", past && !atForm);
+    dock.classList.toggle("show", !atForm);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

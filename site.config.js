@@ -7,8 +7,8 @@ window.SITE = {
   marketRate: 7.21,             // Freddie Mac PMMS 30-yr fixed
   marketRateDate: "Nov 25, 2026",
 
-  // Base-case down payment for the public savings example. The loan balance stays off the site (Kahi, Dec 1 2026).
-  exampleDown: 79800,
+  // Round amount financed for the public savings example. No down payment figure anywhere public (Kahi, Dec 12 2026); loan balance stays off the site.
+  exampleFinanced: 700000,
 
   // Seller credit at closing for buyers represented by the preferred brokerage.
   buyerBonus: {

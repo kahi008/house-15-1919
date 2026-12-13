@@ -317,3 +317,13 @@ fieldset { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
 .sheet-sub { color: var(--ink-2); }
 .sheet-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--soft); font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--ink); }
 .sheet .fine { margin: 4px 0 0; text-align: center; }
+
+/* Rate-first lead (Dec 12): the payment and a one-tap call or text come before the price */
+.lead-pay { margin: 4px 0 0; font-size: 1.05rem; color: var(--ink-2); }
+.lead-pay b { display: block; font-size: clamp(2.2rem, 1.8rem + 1.6vw, 2.8rem); font-weight: 800; color: var(--brand); letter-spacing: -0.01em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.lead-rate { margin: 6px 0 12px; max-width: 34em; }
+.lead-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.lead-cta .btn { flex: 1 1 160px; text-align: center; text-decoration: none; }
+.price.price-sm { font-size: 1.35rem; font-weight: 700; }
+.dock .btn { text-align: center; text-decoration: none; }
+@media (max-width: 959px) { body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
