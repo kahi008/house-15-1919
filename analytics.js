@@ -73,6 +73,17 @@
   var onReady = function (fn) {
     if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn);
   };
+  /* Call and text taps are the main way buyers reach us. Count each tap on a
+     tel: or sms: link as a contact: GA4 event "contact_tap" (import it into
+     Google Ads as a conversion) and Meta's standard "Contact" event. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="sms:"]') : null;
+    if (!a) return;
+    var method = a.getAttribute("href").indexOf("sms:") === 0 ? "text" : "call";
+    var where = a.getAttribute("data-cta") || "other";
+    send("contact_tap", { method: method, location: where, page: location.pathname });
+    if (typeof window.fbq === "function") window.fbq("track", "Contact", { content_name: method });
+  }, true);
   onReady(function () {
     var page = location.pathname;
 
