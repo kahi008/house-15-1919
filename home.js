@@ -31,6 +31,7 @@
   /* Business number: Text buttons appear only when one is set */
   if (S.businessPhone) {
     var digits = S.businessPhone.replace(/[^\d+]/g, "");
+    if (digits.charAt(0) !== "+") digits = (digits.length === 10 ? "+1" : "+") + digits; /* E.164, e.g. +18087965007 */
     $$("[data-phone-text]").forEach(function (el) { el.textContent = S.businessPhone; });
     $$("[data-phone]").forEach(function (el) {
       if (el.dataset.phone === "sms") el.setAttribute("href", "sms:" + digits);
