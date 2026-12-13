@@ -118,6 +118,8 @@ b { font-weight: 700; }
 }
 .side-price { font-size: 2rem; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
 .side-monthly { margin: -6px 0 0; font-weight: 600; }
+.side-price small { font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+.side-card .side-value { margin: 0; color: var(--ink-2); font-size: .95rem; }
 .side-specs { margin: 0 0 6px; color: var(--ink-2); font-size: .95rem; }
 .side-specs i, .specs-line i { font-style: normal; color: var(--line); margin: 0 6px; }
 .side-phone { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; text-decoration: none; padding: 6px 0; }
