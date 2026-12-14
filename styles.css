@@ -412,3 +412,7 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .grid li.vt-card button:focus-visible { outline: 3px solid var(--lehua); outline-offset: 2px; }
 .sticky-cta.under-ask { display: none; }
 .ask label[hidden] { display: none; }
+/* Direct call/text row above guide forms (Dec 14: Astra task 03) */
+.guide-cta-direct { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.guide-cta-direct .btn { flex: 1 1 160px; margin-left: 0; }
+.glance-direct { margin: 10px 0 0; }
