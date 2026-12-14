@@ -84,6 +84,18 @@
     send("contact_tap", { method: method, location: where, page: location.pathname });
     if (typeof window.fbq === "function") window.fbq("track", "Contact", { content_name: method });
   }, true);
+  /* First real edit in a form (typing, paste or autofill), once per form per page view.
+     GA4's automatic form_start also counts a bare tap into a field; this one needs a value.
+     Sends only the form's id and page, never what was typed. */
+  var edited = {};
+  document.addEventListener("input", function (e) {
+    var el = e.target, f = el && el.form;
+    if (!f || el.name === "botcheck" || el.type === "radio" || el.type === "checkbox" || !el.value) return;
+    var id = f.getAttribute("data-form-id") || f.id || "form";
+    if (edited[id]) return;
+    edited[id] = 1;
+    send("form_first_edit", { form: id, page: location.pathname });
+  }, true);
   onReady(function () {
     var page = location.pathname;
 
