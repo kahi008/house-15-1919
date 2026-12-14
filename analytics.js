@@ -147,7 +147,10 @@
       var started = false;
       f.addEventListener("focusin", function () {
         if (started) return; started = true;
-        send("form_start_custom", { form: f.hasAttribute("data-nudge-form") ? "popup" : f.hasAttribute("data-ask-form") ? "ask" : (f.getAttribute("data-from") || "contact"), page: page });
+        var which = f.hasAttribute("data-nudge-form") ? "popup" : f.hasAttribute("data-ask-form") ? "ask" : (f.getAttribute("data-from") || "contact");
+        send("form_start_custom", { form: which, page: page });
+        /* Meta too, so people who started a form can be retargeted */
+        if (typeof window.fbq === "function") window.fbq("trackCustom", "FormStart", { form: which, page: page });
       });
     });
 
