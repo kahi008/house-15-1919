@@ -254,14 +254,14 @@
 
   var form = $("[data-form]"), status = $("[data-status]");
   followContact(form);
-  form.addEventListener("submit", function (e) { e.preventDefault(); send(form, status, "contact", "Sent. Kahi will get back to you within a day."); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(form, status, "contact", "Sent. Kahi will get back to you within a day. Fastest: call or text (808) 796-5007."); });
 
   /* Tour and question sheet: opens only when tapped */
   var wrap = $("[data-sheet-wrap]"), sForm = $("[data-sheet-form]"), sStatus = $("[data-sheet-status]");
   var tourSet = $("[data-mode-tour]"), infoSet = $("[data-mode-info]"), sheetFocus = null;
   var MODES = {
-    tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and Kahi will set a time with you.", btn: "Request my tour", ok: "Sent. Kahi will reach out within a day to set a time." },
-    info: { h: "Ask a question", p: "Questions about the house, the 4.875% loan or the area? Kahi replies within a day.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day." }
+    tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and Kahi will set a time with you.", btn: "Request my tour", ok: "Sent. Kahi will reach out within a day to set a time. Fastest: call or text (808) 796-5007." },
+    info: { h: "Ask a question", p: "Questions about the house, the 4.875% loan or the area? Kahi replies within a day. Fastest: call or text (808) 796-5007.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day. Fastest: call or text (808) 796-5007." }
   };
   followContact(sForm);
   var mode = "tour";

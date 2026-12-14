@@ -78,7 +78,7 @@
       .then(function (j) {
         if (!(j && j.success)) throw new Error("fail");
         status.className = "form-status ok";
-        status.textContent = "Sent. Kahi will get back to you within a day.";
+        status.textContent = "Sent. Kahi will get back to you within a day. Fastest: call or text (808) 796-5007.";
         form.reset();
         if (!isTest) track("generate_lead", { form: "guide", guide: from });
         try { window.localStorage.setItem("hp_lead", "1"); } catch (err) {}
