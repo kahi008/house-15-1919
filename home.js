@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  /* Our own test sends: open a page with ?formtest=1 so the email says TEST and no lead is counted */
+  var isTest = /[?&]formtest=1/.test(location.search);
   var S = window.SITE || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -221,7 +223,7 @@
     if (typeof window.leadSource === "function") data = Object.assign(window.leadSource(), data);
     var payload = Object.assign({
       access_key: S.web3formsKey,
-      subject: "House website: " + (data.interest || "new message") + " from " + (data.name || data.email || data.phone),
+      subject: (isTest ? "TEST " : "") + "House website: " + (data.interest || "new message") + " from " + (data.name || data.email || data.phone),
       from_name: "15-1919 9th Ave website"
     }, data);
     fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
@@ -230,12 +232,28 @@
         if (!(j && j.success)) throw new Error("fail");
         statusEl.className = "form-status ok"; statusEl.textContent = okText;
         form.reset(); store.set("hp_lead", "1");
-        track("generate_lead", { form: label });
+        if (!isTest) track("generate_lead", { form: label });
       })
       .catch(function () { statusEl.className = "form-status err"; statusEl.textContent = "That didn't go through. Check your connection and try again."; });
   };
 
+  /* Best way to reach you follows what they typed: an email picks Email, a phone number picks Text,
+     unless they already picked one themselves */
+  var followContact = function (f) {
+    if (!f || !f.elements.contact || !f.elements.reply_by) return;
+    var picked = false;
+    $$('input[name="reply_by"]', f).forEach(function (r) { r.addEventListener("change", function (e) { if (e.isTrusted) picked = true; }); });
+    f.elements.contact.addEventListener("input", function () {
+      if (picked) return;
+      var c = f.elements.contact.value, want = c.indexOf("@") > -1 ? "Email" : (c.replace(/\D/g, "").length >= 7 ? "Text" : null);
+      if (!want) return;
+      $$('input[name="reply_by"]', f).forEach(function (r) { r.checked = r.value === want; });
+    });
+    f.addEventListener("reset", function () { picked = false; });
+  };
+
   var form = $("[data-form]"), status = $("[data-status]");
+  followContact(form);
   form.addEventListener("submit", function (e) { e.preventDefault(); send(form, status, "contact", "Sent. Kahi will get back to you within a day."); });
 
   /* Tour and question sheet: opens only when tapped */
@@ -245,6 +263,7 @@
     tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and Kahi will set a time with you.", btn: "Request my tour", ok: "Sent. Kahi will reach out within a day to set a time." },
     info: { h: "Ask a question", p: "Questions about the house, the 4.875% loan or the area? Kahi replies within a day.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day." }
   };
+  followContact(sForm);
   var mode = "tour";
   var openSheet = function (m, opts) {
     mode = MODES[m] ? m : "tour"; opts = opts || {};

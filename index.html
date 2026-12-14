@@ -45,7 +45,7 @@
   }
 }
 </script>
-<!--ANALYTICS--><script src="/analytics.js?v=20261214a" defer></script><!--/ANALYTICS-->
+<!--ANALYTICS--><script src="/analytics.js?v=20261214b" defer></script><!--/ANALYTICS-->
 </head>
 <body>
 <!--BODY-START-->
@@ -465,7 +465,7 @@
       </ul>
       <p class="contact-phone" data-phone="block" hidden>Or call or text Kahi, who schedules the showings, at <a href="#" data-phone="sms" data-cta="contact-text"><span data-phone-text></span></a>.</p>
     </div>
-    <form class="form" data-form novalidate>
+    <form class="form" id="contact-form" data-form-id="contact-form" data-form novalidate>
       <label for="f-interest">I'd like to</label>
       <select id="f-interest" name="interest">
         <option value="Live video tour" selected>take a live video tour</option>
@@ -486,22 +486,6 @@
         <label><input type="radio" name="reply_by" value="Call"><span>Call</span></label>
         <label><input type="radio" name="reply_by" value="Email"><span>Email</span></label>
       </fieldset>
-      <div class="row-2">
-        <div><label for="f-timeline">When are you hoping to move?</label>
-          <select id="f-timeline" name="timeline">
-            <option value="">Choose one</option>
-            <option>Within 3 months</option>
-            <option>3 to 6 months</option>
-            <option>Later or just looking</option>
-          </select></div>
-        <div><label for="f-agent">Do you have an agent?</label>
-          <select id="f-agent" name="agent">
-            <option value="">Choose one</option>
-            <option>No</option>
-            <option>Yes</option>
-            <option>I'm an agent</option>
-          </select></div>
-      </div>
       <details class="more-fields">
         <summary>Add a message or a best time (optional)</summary>
         <label for="f-when">Best time for you <span class="opt">(your time zone)</span></label>
@@ -514,13 +498,6 @@
         </select>
         <label for="f-message">Message</label>
         <textarea id="f-message" name="message" rows="3"></textarea>
-        <label for="f-cash">Cash you could put toward the purchase <span class="opt">(helps size the seller financing)</span></label>
-        <select id="f-cash" name="cash">
-          <option value="">Prefer not to say</option>
-          <option>Under $100,000</option>
-          <option>$100,000 to $200,000</option>
-          <option>Over $200,000</option>
-        </select>
       </details>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-block" type="submit">Send request</button>
@@ -560,7 +537,7 @@
     <button class="sheet-x" type="button" data-sheet-close aria-label="Close">×</button>
     <h2 id="sheet-h" data-sheet-h>Request a tour</h2>
     <p class="sheet-sub" data-sheet-p>Pick a tour, leave a phone number or email, and Kahi will set a time with you.</p>
-    <form data-sheet-form novalidate>
+    <form id="tour-sheet-form" data-form-id="tour-sheet-form" data-sheet-form novalidate>
       <fieldset class="chips" data-mode-tour>
         <legend>Tour type</legend>
         <label><input type="radio" name="interest" value="Live video tour" checked><span>Live video tour</span></label>
@@ -590,6 +567,6 @@
 </div>
 <!--/BODY-START-->
 <script src="site.config.js?v=20261212b"></script>
-<script src="home.js?v=20261213a"></script>
+<script src="home.js?v=20261214a"></script>
 </body>
 </html>

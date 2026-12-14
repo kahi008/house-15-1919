@@ -142,16 +142,21 @@
       if (fired[60]) clearInterval(tick);
     }, 1000);
 
-    /* Started filling in a form (first field touched), once per form */
+    /* Started filling in a form: the first real edit (typing or a changed choice), once per form.
+       Opening the tour sheet focuses its box, so a focus alone is not counted. No field values are sent. */
     Array.prototype.forEach.call(document.querySelectorAll("form"), function (f) {
       var started = false;
-      f.addEventListener("focusin", function () {
-        if (started) return; started = true;
-        var which = f.hasAttribute("data-nudge-form") ? "popup" : f.hasAttribute("data-ask-form") ? "ask" : (f.getAttribute("data-from") || "contact");
+      var onEdit = function (ev) {
+        if (started || !ev.isTrusted) return;
+        var el = ev.target; if (!el || el.name === "botcheck") return;
+        started = true;
+        var which = f.getAttribute("data-form-id") || (f.hasAttribute("data-nudge-form") ? "popup" : f.hasAttribute("data-ask-form") ? "ask" : (f.getAttribute("data-from") || "contact"));
         send("form_start_custom", { form: which, page: page });
         /* Meta too, so people who started a form can be retargeted */
         if (typeof window.fbq === "function") window.fbq("trackCustom", "FormStart", { form: which, page: page });
-      });
+      };
+      f.addEventListener("input", onEdit);
+      f.addEventListener("change", onEdit);
     });
 
     /* Every link and button click, with its label, so we can see what people tap */

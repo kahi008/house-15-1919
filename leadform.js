@@ -1,6 +1,8 @@
 /* Guide pages: an on-page request form, so readers never have to leave the guide to reach the owner */
 (function () {
   "use strict";
+  /* Our own test sends: open a page with ?formtest=1 so the email says TEST and no lead is counted */
+  var isTest = /[?&]formtest=1/.test(location.search);
   var S = window.SITE || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -68,7 +70,7 @@
     if (typeof window.leadSource === "function") data = Object.assign(window.leadSource(), data);
     var payload = Object.assign({
       access_key: S.web3formsKey,
-      subject: "House website: " + (data.interest || "new message") + " from " + (data.name || c) + " (" + from + " guide)",
+      subject: (isTest ? "TEST " : "") + "House website: " + (data.interest || "new message") + " from " + (data.name || c) + " (" + from + " guide)",
       from_name: "15-1919 9th Ave website"
     }, data);
     fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
@@ -78,7 +80,7 @@
         status.className = "form-status ok";
         status.textContent = "Sent. Kahi will get back to you within a day.";
         form.reset();
-        track("generate_lead", { form: "guide", guide: from });
+        if (!isTest) track("generate_lead", { form: "guide", guide: from });
         try { window.localStorage.setItem("hp_lead", "1"); } catch (err) {}
       })
       .catch(function () { status.className = "form-status err"; status.textContent = "That didn't go through. Check your connection and try again."; });

@@ -43,7 +43,7 @@
   ]
 }
 </script>
-<script src="/analytics.js?v=20261214a" defer></script>
+<script src="/analytics.js?v=20261214b" defer></script>
 </head>
 <body class="guide">
 <a class="skip" href="#main">Skip to the guide</a>
@@ -183,7 +183,7 @@
   <div class="wrap guide-col">
     <h2>See the garage for yourself</h2>
     <p>Book a showing or a live video walkthrough, and ask for the garage permit. Work from home in the house, with <a href="../remote-work/">fiber and owned solar</a>, and keep the garage for the projects. Weighing it as an investment? <a href="../investing-in-puna/">What it costs to own</a>.</p>
-    <form class="form" data-form data-from="garage-conversion" novalidate>
+    <form class="form" id="guide-form-garage-conversion" data-form-id="guide-garage-conversion" data-form data-from="garage-conversion" novalidate>
       <label>I'd like to
         <select name="interest">
           <option value="Live video tour" selected>take a live video tour</option>
@@ -199,7 +199,7 @@
       <label><span>Your name <span class="opt">(optional)</span></span><input name="name" autocomplete="name"></label>
       <p class="form-note"><b>Bonus:</b> buy through Realty Universal and get $1,000 extra at closing, as a closing credit, subject to your lender's rules.</p>
       <details class="more">
-        <summary>Add a best time, a message or a few details (optional)</summary>
+        <summary>Add a best time or a message (optional)</summary>
         <label><span>Best time for you <span class="opt">(your time zone)</span></span>
           <select name="when">
             <option value="">Any time</option>
@@ -210,30 +210,6 @@
           </select>
         </label>
         <label>Message<textarea name="message" rows="3"></textarea></label>
-        <label>Do you have an agent?
-          <select name="agent">
-            <option value="">Choose one</option>
-            <option>No</option>
-            <option>Yes</option>
-            <option>I'm an agent</option>
-          </select>
-        </label>
-        <label>When are you hoping to buy?
-          <select name="timeline">
-            <option value="">Choose one</option>
-            <option>Within 3 months</option>
-            <option>3 to 6 months</option>
-            <option>Later or just looking</option>
-          </select>
-        </label>
-        <label><span>Cash you could put toward the purchase <span class="opt">(helps size the seller financing)</span></span>
-          <select name="cash">
-            <option value="">Prefer not to say</option>
-            <option>Under $100,000</option>
-            <option>$100,000 to $200,000</option>
-            <option>Over $200,000</option>
-          </select>
-        </label>
       </details>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Send</button>
@@ -274,6 +250,6 @@
 </footer>
 <a class="sticky-cta" href="#ask" data-cta="guide-sticky">Ask a question</a>
 <script src="../site.config.js?v=20261212b"></script>
-<script src="../leadform.js?v=20261203b"></script>
+<script src="../leadform.js?v=20261214a"></script>
 </body>
 </html>
