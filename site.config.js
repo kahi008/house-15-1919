@@ -1,7 +1,7 @@
 /* Everything the owner may need to change lives here. */
 window.SITE = {
   price: 798000,
-  assumableRate: null,           // was 4.875; numeric loan terms off the public site pending broker/servicer review (Kahi + Astra, Dec 14)
+  assumableRate: null,           // numeric loan terms off the public site pending broker/servicer review (Kahi + Astra, Dec 14)
 
   // Today's average 30-year fixed rate (Freddie Mac PMMS). Update weekly-ish.
   marketRate: null,          // was 7.21 (Nov 25); comparison removed Dec 13 (stale, review)             // Freddie Mac PMMS 30-yr fixed
