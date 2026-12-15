@@ -329,3 +329,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
 .price.price-sm { font-size: 1.35rem; font-weight: 700; }
 .dock .btn { text-align: center; text-decoration: none; }
 @media (max-width: 959px) { body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Dec 14: financing-first hero without numeric loan terms */
+.side-card .side-monthly { margin: 0 0 4px; }
+.price-note { font-size: .7em; font-weight: 600; color: var(--ink-2); }

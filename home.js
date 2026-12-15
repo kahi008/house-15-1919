@@ -20,7 +20,7 @@
 
   /* Config-driven text */
   $$("[data-price]").forEach(function (el) { el.textContent = money(S.price || 798000); });
-  $$("[data-rate]").forEach(function (el) { el.textContent = String(S.assumableRate || 4.875); });
+  if (S.assumableRate) $$("[data-rate]").forEach(function (el) { el.textContent = String(S.assumableRate); });
   $$("[data-brokerage]").forEach(function (el) { if (S.listingBrokerage) el.textContent = S.listingBrokerage; });
   if (S.mlsNumber) $$("[data-mls]").forEach(function (el) { el.textContent = " Big Island MLS #" + S.mlsNumber + (S.mlsNumberOahu ? ", HiCentral MLS #" + S.mlsNumberOahu : ""); });
   if (S.buyerBonus && S.buyerBonus.amountText) $$("[data-bonus-amount]").forEach(function (el) { el.textContent = S.buyerBonus.amountText; });
@@ -261,7 +261,7 @@
   var tourSet = $("[data-mode-tour]"), infoSet = $("[data-mode-info]"), sheetFocus = null;
   var MODES = {
     tour: { h: "Request a tour", p: "Pick a tour, leave a phone number or email, and Kahi will set a time with you.", btn: "Request my tour", ok: "Sent. Kahi will reach out within a day to set a time. Fastest: call or text (808) 796-5007." },
-    info: { h: "Ask a question", p: "Questions about the house, the 4.875% loan or the area? Kahi replies within a day. Fastest: call or text (808) 796-5007.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day. Fastest: call or text (808) 796-5007." }
+    info: { h: "Ask a question", p: "Questions about the house, the VA loan or the area? Kahi replies within a day. Fastest: call or text (808) 796-5007.", btn: "Send my question", ok: "Sent. Kahi will get back to you within a day. Fastest: call or text (808) 796-5007." }
   };
   followContact(sForm);
   var mode = "tour";
