@@ -205,4 +205,4 @@ section h2 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); margin-bottom: 24px; }
 .page ul { padding-left: 1.2em; }
 .done-sheet { font-weight: 600; }
 /* Small phones: stack the wordmark on two lines so the Join button always fits */
-@media (max-width: 420px) { .top .logo-wm { white-space: normal; width: 5.6em; line-height: 1.02; font-size: .98rem; } }
+@media (max-width: 420px) { .top .logo-wm { white-space: normal; width: 6.6em; line-height: 1.02; font-size: .98rem; } }

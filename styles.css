@@ -425,4 +425,5 @@ table.costs th { font-size: .9rem; color: var(--muted); font-weight: 700; }
 
 h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.015em; }
 /* Small phones: stack the wordmark on two lines so the header button fits */
-@media (max-width: 560px) { .tb-brand .tb-wm { white-space: normal; width: 5.6em; line-height: 1.02; font-size: .92rem; } .topbar-address.tb-brand { white-space: normal; } }
+@media (max-width: 560px) { .tb-brand .tb-wm { white-space: normal; width: 6.6em; line-height: 1.02; font-size: .92rem; } .topbar-address.tb-brand { white-space: normal; } }
+@media (max-width: 420px) { .topbar .nav-guides { display: none; } }
