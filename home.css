@@ -345,3 +345,5 @@ main h1, main h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; le
 .pay-dl dt { font-size: .85rem; color: var(--ink-2); font-weight: 600; }
 .pay-dl dd { margin: 0; font-weight: 600; }
 @media (min-width: 520px) { .pay-dl > div { grid-template-columns: 11em 1fr; gap: 14px; } }
+/* Small phones: stack the wordmark on two lines so the header button fits */
+@media (max-width: 440px) { .site-head .brand-wm { white-space: normal; width: 5.6em; line-height: 1.02; font-size: .95rem; display: inline-block; } }
