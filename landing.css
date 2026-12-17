@@ -49,7 +49,9 @@ p { margin: 0 0 1em; }
 .top-nav a:hover { color: var(--red); }
 .top .btn { margin-left: auto; }
 @media (min-width: 900px) { .top-nav { display: flex; } .top .btn { margin-left: 8px; } }
-@media (max-width: 380px) { .logo-wm { font-size: 1.02rem; } .logo-mark { width: 32px; height: 32px; } .top .btn { padding: 8px 12px; } }
+.top .btn { white-space: nowrap; }
+@media (max-width: 520px) { .top-in { gap: 10px; } .logo { gap: 8px; } .logo-wm { font-size: 1.04rem; } .logo-mark { width: 32px; height: 32px; } .top .btn { padding: 8px 12px; font-size: .9rem; min-height: 38px; } }
+@media (max-width: 350px) { .top .btn { display: none; } }
 
 /* Hero */
 .hero { padding: 28px 0 40px; }
