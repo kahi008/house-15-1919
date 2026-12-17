@@ -18,9 +18,9 @@
     a.addEventListener("click", function (e) {
       if (!form) return;
       e.preventDefault();
-      var target = done && !done.hidden ? done : form;
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-      if (target === form) setTimeout(function () { var n = form.querySelector("#f-name"); if (n) n.focus({ preventScroll: true }); }, 450);
+      var target = done && !done.hidden ? done : (document.querySelector(".hero-form") || form);
+      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (done.hidden) setTimeout(function () { var n = form.querySelector("#f-name"); if (n) n.focus({ preventScroll: true }); }, 450);
     });
   });
 
@@ -46,7 +46,9 @@
   var sending = false;
 
   var setErr = function (el, bad) { if (el) el.setAttribute("aria-invalid", bad ? "true" : "false"); };
-  var showDone = function () {
+  var showDone = function (sheet) {
+    var ds = done.querySelector(".done-sheet");
+    if (ds) ds.hidden = !sheet;
     form.hidden = true;
     done.hidden = false;
     done.focus({ preventScroll: true });
@@ -77,8 +79,9 @@
       return;
     }
 
-    /* Spam: the hidden box is ticked, or the form was sent faster than a person can type. Show success, send nothing. */
-    if (form.elements.botcheck.checked || Date.now() - loadedAt < 2500) { showDone(); return; }
+    /* Spam: the hidden box is ticked, so show success and send nothing. Very fast sends still go, marked CHECK, since autofill can be that fast. */
+    if (form.elements.botcheck.checked) { showDone(wantsHouse); return; }
+    var tooFast = Date.now() - loadedAt < 2500;
 
     sending = true;
     btn.disabled = true;
@@ -87,13 +90,13 @@
     var src = typeof window.leadSource === "function" ? window.leadSource() : {};
     var payload = {
       access_key: KEY,
-      subject: (isTest ? "TEST " : "") + "Dream Home list signup: " + nameVal + (looking.length ? " (" + looking.join(", ") + ")" : "") + (wantsHouse ? " + wants 9th Ave numbers" : ""),
+      subject: (isTest ? "TEST " : "") + (tooFast ? "CHECK: " : "") + "Dream Home list signup: " + nameVal + (looking.length ? " (" + looking.join(", ") + ")" : "") + (wantsHouse ? " + wants the Keaau loan fact sheet" : ""),
       from_name: "My Hawaii Dream Home",
       name: nameVal,
       email: emailVal,
       phone: phoneVal || "not given",
       looking_for: looking.join(", ") || "not given",
-      wants_9th_ave_numbers: wantsHouse ? "yes" : "no",
+      wants_keaau_fact_sheet: wantsHouse ? "yes" : "no",
       list: "Dream Home list (homepage)",
       page: location.pathname,
       time_zone: (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 60)
@@ -101,11 +104,14 @@
     Object.keys(src).forEach(function (k) { payload[k] = src[k]; });
     if (isTest) payload.test = "yes, sent with ?formtest=1";
 
-    fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 15000);
+    fetch("https://api.web3forms.com/submit", { signal: ctl ? ctl.signal : undefined, method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
       .then(function (res) {
+        clearTimeout(timer);
         if (!res || !res.success) throw new Error("not sent");
-        if (!isTest) {
+        if (!isTest && !tooFast) {
           track(function () { window.gtag && window.gtag("event", "sign_up", { method: "dream_home_list", looking_for: looking.join(", ").slice(0, 100), wants_house: wantsHouse ? "yes" : "no" }); });
           track(function () { window.fbq && window.fbq("track", "CompleteRegistration", { content_name: "dream_home_list" }); });
           track(function () { window.clarity && (window.clarity("event", "signup"), window.clarity("set", "signup", "yes")); });
@@ -115,9 +121,10 @@
             track(function () { window.fbq && window.fbq("track", "Lead", { content_name: "dream_list_house" }); });
           }
         }
-        showDone();
+        showDone(wantsHouse);
       })
       .catch(function () {
+        clearTimeout(timer);
         sending = false;
         btn.disabled = false;
         btn.textContent = "Join the free list";

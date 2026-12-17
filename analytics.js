@@ -1,6 +1,7 @@
 /* Site analytics: Google Analytics 4 and the Meta pixel.
    IDs live here so every page, including guides, loads the same tags. */
 (function () {
+  if (window.__hpRedirect) return; /* the homepage is sending this visit to the house page; count it there */
   /* Third-party tags download after the page has loaded, so they never compete with the photos and text.
      Their command queues (gtag, fbq, clarity) are set up right away, so nothing sent before then is lost. */
   var afterLoad = function (fn) {

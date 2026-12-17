@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uXIMqnyZjAxgcE5ZZXPQcdP9gLnpF9dVnkXK6QPom2Q=' https://www.googletagmanager.com https://www.google.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/Qjbnp+csBHJix3ig35ca8rwkoTaNA8HGiS6eogDqBQ=' https://www.googletagmanager.com https://www.google.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>(function(){var q=location.search,h=location.hash.slice(1),p=new URLSearchParams(q);if(p.has("home")||p.has("formtest"))return;var c=(p.get("utm_campaign")||"")+" "+(p.get("utm_content")||"");var ad=/(^|&|\?)(fbclid|gclid|wbraid|gbraid|ask|from|utm_[a-z]+)=/.test(q)&&!/list|signup|waitlist|join/i.test(c);var sec=/^(overview|payment|photos|details|living|contact|area|map|tour|faq|top)$/.test(h);if(ad||sec)location.replace("/15-1919-9th-ave/"+q+location.hash);})();</script>
+<script>(function(){var q=location.search,h=location.hash.slice(1),p=new URLSearchParams(q);if(p.has("home")||p.has("formtest"))return;var c=(p.get("utm_campaign")||"")+" "+(p.get("utm_content")||"");var ad=/(^|&|\?)(fbclid|gclid|wbraid|gbraid|ask|from|utm_[a-z]+)=/.test(q)&&!/list|signup|waitlist|join/i.test(c);var sec=/^(overview|payment|photos|details|living|contact|contact-form|where|about-more|area|map|tour|faq|top)$/.test(h);if(ad||sec){window.__hpRedirect=1;location.replace("/15-1919-9th-ave/"+q+location.hash);}})();</script>
 <title>Big Island Homes With Assumable Low-Rate Loans | My Hawaii Dream Home</title>
-<meta name="description" content="Big Island homes for sale that come with a VA or FHA loan a buyer can take over, often at a rate far below today's. Join the free list for Hilo, Puna and Keaʻau homes with the numbers worked out.">
+<meta name="description" content="Big Island homes for sale with a VA or FHA loan a buyer can take over. Join the free list for Hilo and Puna homes, with the numbers worked out.">
 <link rel="canonical" href="https://myhawaiidreamhome.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Hawaii Dream Home">
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/landing.css?v=20261217a">
+<link rel="stylesheet" href="/landing.css?v=20261217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,8 +40,8 @@
   ]
 }
 </script>
-<script src="/analytics.js?v=20261214c" defer></script>
-<script src="/landing.js?v=20261217a" defer></script>
+<script src="/analytics.js?v=20261217b" defer></script>
+<script src="/landing.js?v=20261217b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,22 +64,22 @@
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">Big Island homes · Hilo, Puna and Keaʻau</p>
+      <p class="eyebrow">Hilo and Puna, Big Island</p>
       <h1 id="hero-h">Big Island homes that come with a low-rate loan.</h1>
       <p class="lede">Some homes for sale have a VA or FHA loan the buyer can take over, rate and all. On a Hawaii mortgage, that can mean hundreds less a month. Join the list and we'll email you when one comes up, with the numbers worked out.</p>
     </div>
 
     <div class="hero-form" id="join">
-      <form class="card join" data-form-id="dream-list" novalidate>
-        <h2 class="join-h">Join the free list</h2>
-        <p class="join-sub">New homes with a loan you can take over, a few emails a month at most.</p>
+      <form class="card join" data-form-id="dream-list" data-clarity-mask="true" novalidate>
+        <h2 class="join-h">Join the list</h2>
+        <p class="join-sub">Homes for sale with a loan you can take over. A few emails a month at most.</p>
         <div class="field">
           <label for="f-name">First name</label>
-          <input id="f-name" name="name" type="text" autocomplete="given-name" maxlength="60" required>
+          <input id="f-name" aria-describedby="f-status" name="name" type="text" autocomplete="given-name" maxlength="60" required>
         </div>
         <div class="field">
           <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
+          <input id="f-email" aria-describedby="f-status" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required>
         </div>
         <fieldset class="field chips">
           <legend>What are you looking for? <span class="opt">Pick any</span></legend>
@@ -90,18 +90,19 @@
         </fieldset>
         <div class="field">
           <label for="f-phone">Phone <span class="opt">Optional, for a call or text about a home</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24">
+          <input id="f-phone" aria-describedby="f-status" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24">
         </div>
-        <label class="check"><input type="checkbox" name="house_details" value="yes"><span>Also send me the numbers on the Keaʻau home listed now</span></label>
+        <label class="check"><input type="checkbox" name="house_details" value="yes"><span>Also send me the full loan fact sheet for the Keaʻau home</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn btn-full" type="submit">Join the free list</button>
-        <p class="fine">Free. Reply "stop" to any email to come off the list. If you add a phone number, you agree to a call or text about homes; message and data rates may apply, and you can reply STOP. <a href="/privacy/">Privacy</a></p>
-        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="fine">Reply "stop" to any email to come off the list. If you add a phone number, you agree to calls and texts from My Hawaii Dream Home about homes. Consent isn't required to buy anything. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help. <a href="/privacy/">Privacy</a></p>
+        <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
       </form>
       <div class="card done" hidden tabindex="-1">
         <svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2E5A45"/><path d="m14 24.5 7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h2 class="join-h">You're on the list.</h2>
         <p>We'll email you when a home with a loan you can take over comes up. One is for sale now in Keaʻau.</p>
+        <p class="done-sheet" hidden>Kahi will email you the loan fact sheet within a day.</p>
         <a class="btn btn-full" href="/15-1919-9th-ave/" data-cta="thanks-house">See the Keaʻau home</a>
         <p class="fine">Questions? Call or text <a href="tel:+18087965007" data-cta="thanks-call">(808) 796-5007</a>.</p>
       </div>
@@ -120,9 +121,9 @@
 
 <section class="facts" aria-label="Rates at a glance">
   <div class="wrap facts-grid">
-    <div class="fact"><p class="fact-n">4.875%</p><p class="fact-l">Rate on the VA loan of the home for sale now in Keaʻau (4.975% APR).<sup><a href="#note-1" aria-label="Note 1">1</a></sup></p></div>
+    <div class="fact"><p class="fact-n">4.875%</p><p class="fact-l">Rate on the VA loan of the home for sale now in Keaʻau (4.975% APR), subject to approval; your APR may differ.<sup><a href="#note-1" aria-label="Note 1">1</a></sup></p></div>
     <div class="fact"><p class="fact-n">About 7.2%</p><p class="fact-l">Average rate on a new 30-year fixed mortgage, Freddie Mac weekly survey, December 10, 2026.</p></div>
-    <div class="fact"><p class="fact-n">Veteran or not</p><p class="fact-l">Anyone who passes the servicer's credit and income review can apply to take over a VA loan.</p></div>
+    <div class="fact"><p class="fact-n">Veteran or not</p><p class="fact-l">You don't have to be a veteran. The servicer approves buyers on credit and income.</p></div>
   </div>
 </section>
 
@@ -149,7 +150,7 @@
           <div><dt>Time left on the loan</dt><dd>About 26 years, through 2052</dd></div>
           <div><dt>Cash to take it over</dt><dd>About $136,000 at the list price, plus closing costs. Part can come from a second loan or owner financing.</dd></div>
         </dl>
-        <p class="feat-note">Subject to lender and VA approval. Listed on the MLS with a licensed broker.</p>
+        <p class="feat-note">Rate and APR are on the seller's current loan; your APR may differ. Subject to lender and VA approval. Listed on the MLS with a licensed broker.</p>
         <div class="feat-cta">
           <a class="btn" href="/15-1919-9th-ave/" data-cta="featured-details">See photos and details</a>
           <a class="btn btn-ghost" href="sms:+18087965007" data-cta="featured-text">Text (808) 796-5007</a>
@@ -192,7 +193,7 @@
 <section class="about" id="about" aria-labelledby="about-h">
   <div class="wrap"><div class="about-in">
     <h2 id="about-h">Who runs this</h2>
-    <p>Kahi, a veteran and Big Island homeowner. He's selling his own home in Keaʻau with an assumable VA loan and found that few buyers know these loans exist. This site and its list are where he shares them.</p>
+    <p>Kahi, a veteran and Big Island homeowner. He's selling his own home in Keaʻau with an assumable VA loan and found that few buyers know these loans exist. He started this list to share other Big Island homes that come with a loan a buyer can take over.</p>
     <p>My Hawaii Dream Home is not a real estate brokerage or a lender. Homes are listed and sold through licensed brokers, and every loan assumption is approved by the loan's servicer.</p>
   </div></div>
 </section>
@@ -211,9 +212,9 @@
 
 <section class="last" aria-labelledby="last-h">
   <div class="wrap last-in">
-    <h2 id="last-h">Get the next one before it's gone.</h2>
-    <p>Homes with a low-rate loan are rare. The list hears about them first.</p>
-    <a class="btn btn-light" href="#join" data-join data-cta="bottom">Join the free list</a>
+    <h2 id="last-h">Want the next one in your inbox?</h2>
+    <p>Homes with a loan you can take over don't come up often. We'll email you when one does.</p>
+    <a class="btn btn-light" href="#join" data-join data-cta="bottom">Join the list</a>
   </div>
 </section>
 
@@ -236,7 +237,7 @@
     </nav>
     <p id="note-1">1. The rate and APR are on the seller's current VA loan. A buyer's APR may differ because of closing costs and the funding fee. Payment shown is principal and interest only. Loan figures are estimates; the assumption is subject to lender and VA approval and final written terms.</p>
     <p>My Hawaii Dream Home is not a real estate brokerage or a lender, and nothing here is lending, legal or tax advice. Information is believed accurate but not guaranteed. This site uses Google Analytics, the Meta pixel and Microsoft Clarity to count visits and improve the site; see <a href="/privacy/">Privacy</a>.</p>
-    <p>Photos: Liliʻuokalani Gardens by Carol M. Highsmith, public domain; Puna coast by Frank Schulenburg, <a href="https://commons.wikimedia.org/wiki/File:Big_Island,_Southeastern_coast_(near_Kahakai_Park).jpg">CC BY-SA 3.0</a>. Other photos are of the home for sale.</p>
+    <p>Photos: Liliʻuokalani Gardens by Carol M. Highsmith, public domain; <a href="https://commons.wikimedia.org/wiki/File:Big_Island,_Southeastern_coast_(near_Kahakai_Park).jpg">Puna coast</a> by Frank Schulenburg, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Other photos are of the home for sale.</p>
     <p class="eho"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M16 3 2 14h4v15h20V14h4L16 3zm6 22H10v-9h12v9zm-9-7h6v2h-6v-2zm0 3h6v2h-6v-2z" fill="currentColor"/></svg> Equal Housing Opportunity · © 2026 My Hawaii Dream Home</p>
   </div>
 </footer>
