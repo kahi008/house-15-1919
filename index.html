@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/Qjbnp+csBHJix3ig35ca8rwkoTaNA8HGiS6eogDqBQ=' https://www.googletagmanager.com https://www.google.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/Qjbnp+csBHJix3ig35ca8rwkoTaNA8HGiS6eogDqBQ=' https://www.googletagmanager.com https://www.google.com https://connect.facebook.net https://www.clarity.ms https://scripts.clarity.ms https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var q=location.search,h=location.hash.slice(1),p=new URLSearchParams(q);if(p.has("home")||p.has("formtest"))return;var c=(p.get("utm_campaign")||"")+" "+(p.get("utm_content")||"");var ad=/(^|&|\?)(fbclid|gclid|wbraid|gbraid|ask|from|utm_[a-z]+)=/.test(q)&&!/list|signup|waitlist|join/i.test(c);var sec=/^(overview|payment|photos|details|living|contact|contact-form|where|about-more|area|map|tour|faq|top)$/.test(h);if(ad||sec){window.__hpRedirect=1;location.replace("/15-1919-9th-ave/"+q+location.hash);}})();</script>
 <title>Big Island Homes With Assumable Low-Rate Loans | My Hawaii Dream Home</title>
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/landing.css?v=20261217b">
+<link rel="stylesheet" href="/landing.css?v=20261217c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,8 +40,8 @@
   ]
 }
 </script>
-<script src="/analytics.js?v=20261217b" defer></script>
-<script src="/landing.js?v=20261217b" defer></script>
+<script src="/analytics.js?v=20261217c" defer></script>
+<script src="/landing.js?v=20261217c" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +70,10 @@
     </div>
 
     <div class="hero-form" id="join">
-      <form class="card join" data-form-id="dream-list" data-clarity-mask="true" novalidate>
+      <form class="card join" data-form-id="dream-list" data-clarity-mask="true" method="post" action="https://api.web3forms.com/submit" novalidate>
+        <input type="hidden" name="access_key" value="ebda5fcd-73cc-429d-9e97-d25fcb842750">
+        <input type="hidden" name="subject" value="Dream Home list signup (sent without JavaScript)">
+        <input type="hidden" name="redirect" value="https://myhawaiidreamhome.com/?home=1&amp;joined=1">
         <h2 class="join-h">Join the list</h2>
         <p class="join-sub">Homes for sale with a loan you can take over. A few emails a month at most.</p>
         <div class="field">
@@ -90,17 +93,18 @@
         </fieldset>
         <div class="field">
           <label for="f-phone">Phone <span class="opt">Optional, for a call or text about a home</span></label>
-          <input id="f-phone" aria-describedby="f-status" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24">
+          <input id="f-phone" aria-describedby="f-phone-note f-status" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24">
+          <p class="fine field-note" id="f-phone-note">By adding a number, you agree to calls and texts about homes from (808) 796-5007, including automated texts. Consent isn't required to buy anything. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help.</p>
         </div>
         <label class="check"><input type="checkbox" name="house_details" value="yes"><span>Also send me the full loan fact sheet for the Keaʻau home</span></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn btn-full" type="submit">Join the free list</button>
-        <p class="fine">Reply "stop" to any email to come off the list. If you add a phone number, you agree to calls and texts from My Hawaii Dream Home about homes. Consent isn't required to buy anything. Message frequency varies; message and data rates may apply. Reply STOP to opt out, HELP for help. <a href="/privacy/">Privacy</a></p>
+        <p class="fine">Reply "stop" to any email to come off the list. <a href="/privacy/">Privacy</a></p>
         <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
       </form>
-      <div class="card done" hidden tabindex="-1">
+      <div class="card done" hidden tabindex="-1" role="status" aria-labelledby="done-h">
         <svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2E5A45"/><path d="m14 24.5 7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2 class="join-h">You're on the list.</h2>
+        <h2 class="join-h" id="done-h">You're on the list.</h2>
         <p>We'll email you when a home with a loan you can take over comes up. One is for sale now in Keaʻau.</p>
         <p class="done-sheet" hidden>Kahi will email you the loan fact sheet within a day.</p>
         <a class="btn btn-full" href="/15-1919-9th-ave/" data-cta="thanks-house">See the Keaʻau home</a>
@@ -121,7 +125,7 @@
 
 <section class="facts" aria-label="Rates at a glance">
   <div class="wrap facts-grid">
-    <div class="fact"><p class="fact-n">4.875%</p><p class="fact-l">Rate on the VA loan of the home for sale now in Keaʻau (4.975% APR), subject to approval; your APR may differ.<sup><a href="#note-1" aria-label="Note 1">1</a></sup></p></div>
+    <div class="fact"><p class="fact-n">4.875%</p><p class="fact-l">Rate on the VA loan of the Keaʻau home for sale now: 4.975% APR, about 26 years left (through 2052). The rate and APR are on the seller's current loan; yours may differ. Subject to lender and VA approval.<sup><a href="#note-1" aria-label="Note 1">1</a></sup></p></div>
     <div class="fact"><p class="fact-n">About 7.2%</p><p class="fact-l">Average rate on a new 30-year fixed mortgage, Freddie Mac weekly survey, December 10, 2026.</p></div>
     <div class="fact"><p class="fact-n">Veteran or not</p><p class="fact-l">You don't have to be a veteran. The servicer approves buyers on credit and income.</p></div>
   </div>
@@ -206,7 +210,7 @@
     <details><summary>How much cash does it take?</summary><p>The difference between the price and the loan balance, plus closing costs and, for a VA loan, a 0.5% funding fee. Part of that gap can come from a second loan, or from seller financing if the seller agrees.</p></details>
     <details><summary>What will you send me?</summary><p>An email when a Big Island home with a loan you can take over comes up, with its rate, payment and cash needed. A few emails a month at most. Reply "stop" to any of them to come off the list.</p></details>
     <details><summary>Do you list homes or arrange loans?</summary><p>No. Homes are listed and sold through licensed brokers, and loans are approved by the servicer. The list points you to homes and explains the numbers.</p></details>
-    <details><summary>Will you share my information?</summary><p>No. Your name, email and phone are used only to send you homes and answer your questions. See the <a href="/privacy/">privacy page</a>.</p></details>
+    <details><summary>Will you share my information?</summary><p>We don't sell it. If you ask about a specific home, we pass your name and number to that home's licensed agent. The services that run the site, like form delivery and analytics, handle it for us. See the <a href="/privacy/">privacy page</a>.</p></details>
   </div></div>
 </section>
 

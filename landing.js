@@ -40,6 +40,9 @@
     if (lastSec) new IntersectionObserver(function (es) { es.forEach(function (e) { lastIn = e.isIntersecting; }); sync(); }).observe(lastSec);
   }
 
+  /* Desktops can't send texts from a link, so the text buttons call instead */
+  if (window.matchMedia("(min-width: 900px)").matches) Array.prototype.forEach.call(document.querySelectorAll("a[href^='sms:']"), function (a) { a.href = a.href.replace(/^sms:/, "tel:"); a.textContent = a.textContent.replace(/^Text /, "Call "); });
+
   if (!form) return;
   var status = form.querySelector(".form-status");
   var btn = form.querySelector("button[type=submit]");
@@ -51,9 +54,13 @@
     if (ds) ds.hidden = !sheet;
     form.hidden = true;
     done.hidden = false;
+    if (sticky) { sticky.remove(); sticky = null; document.body.classList.remove("has-sticky"); }
     done.focus({ preventScroll: true });
     done.scrollIntoView({ block: "center" });
   };
+
+  /* Back from a signup sent without JavaScript */
+  if (/[?&]joined=1/.test(location.search)) showDone(false);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();

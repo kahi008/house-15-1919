@@ -49,7 +49,7 @@ p { margin: 0 0 1em; }
 .top-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .97rem; }
 .top-nav a:hover { color: var(--red); }
 .top .btn { margin-left: auto; }
-@media (min-width: 900px) { .top-nav { display: flex; } .top .btn { margin-left: 8px; } }
+@media (min-width: 1000px) { .top-nav { display: flex; } .top .btn { margin-left: 8px; } }
 .top .btn { white-space: nowrap; }
 @media (max-width: 520px) { .top-in { gap: 10px; } .logo { gap: 8px; } .logo-wm { font-size: 1.04rem; } .logo-mark { width: 32px; height: 32px; } .top .btn { padding: 8px 12px; font-size: .9rem; min-height: 38px; } }
 @media (max-width: 300px) { .top .btn { display: none; } }
@@ -206,3 +206,4 @@ section h2 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); margin-bottom: 24px; }
 .done-sheet { font-weight: 600; }
 /* Small phones: stack the wordmark on two lines so the Join button always fits */
 @media (max-width: 420px) { .top .logo-wm { white-space: normal; width: 6.6em; line-height: 1.02; font-size: .98rem; } }
+.field-note { margin: 6px 0 0; }

@@ -23,7 +23,7 @@
 <!--HEAD-ASSETS-->
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="/images/w/01-front-480.avif 480w, /images/w/01-front-800.avif 800w, /images/w/01-front-1200.avif 1200w, /images/w/01-front-1600.avif 1600w" imagesizes="(min-width: 1200px) 576px, (min-width: 960px) 50vw, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="/home.css?v=20261217b">
+<link rel="stylesheet" href="/home.css?v=20261217c">
 <!--/HEAD-ASSETS-->
 <script type="application/ld+json">
 {
@@ -48,7 +48,7 @@
   }
 }
 </script>
-<!--ANALYTICS--><script src="/analytics.js?v=20261217b" defer></script><!--/ANALYTICS-->
+<!--ANALYTICS--><script src="/analytics.js?v=20261217c" defer></script><!--/ANALYTICS-->
 </head>
 <body>
 <!--BODY-START-->
@@ -303,7 +303,6 @@
           <div><dt>Flood zone</dt><dd>X</dd></div>
           <div><dt>Lava zone</dt><dd>3</dd></div>
           <div><dt>Road fee</dt><dd>About $435 a year (HPP Owners Association)</dd></div>
-          <div><dt>Taxes</dt><dd>About $3,200 a year (2026)</dd></div>
           <div><dt>MLS</dt><dd>Big Island #735417, HiCentral #202622611</dd></div>
           <div><dt>Disclosures</dt><dd>Seller's disclosure statement on request</dd></div>
         </dl>
@@ -447,7 +446,7 @@
       </ul>
       <p class="contact-phone" data-phone="block" hidden>Or call or text Kahi, who schedules the showings, at <a href="#" data-phone="sms" data-cta="contact-text"><span data-phone-text></span></a>.</p>
     </div>
-    <form class="form" id="contact-form" data-form-id="contact-form" data-form novalidate>
+    <form data-clarity-mask="true" class="form" id="contact-form" data-form-id="contact-form" data-form novalidate>
       <label for="f-interest">I'd like to</label>
       <select id="f-interest" name="interest">
         <option value="Live video tour" selected>take a live video tour</option>
@@ -519,7 +518,7 @@
     <button class="sheet-x" type="button" data-sheet-close aria-label="Close">×</button>
     <h2 id="sheet-h" data-sheet-h>Request a tour</h2>
     <p class="sheet-sub" data-sheet-p>Pick a tour, leave a phone number or email, and Kahi will set a time with you.</p>
-    <form id="tour-sheet-form" data-form-id="tour-sheet-form" data-sheet-form novalidate>
+    <form data-clarity-mask="true" id="tour-sheet-form" data-form-id="tour-sheet-form" data-sheet-form novalidate>
       <fieldset class="chips" data-mode-tour>
         <legend>Tour type</legend>
         <label><input type="radio" name="interest" value="Live video tour" checked><span>Live video tour</span></label>

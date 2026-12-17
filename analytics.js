@@ -1,7 +1,7 @@
 /* Site analytics: Google Analytics 4 and the Meta pixel.
    IDs live here so every page, including guides, loads the same tags. */
 (function () {
-  if (window.__hpRedirect) return; /* the homepage is sending this visit to the house page; count it there */
+  if (window.__hpRedirect || /[?&]formtest=1/.test(location.search)) return; /* the homepage is sending this visit to the house page; count it there */
   /* Third-party tags download after the page has loaded, so they never compete with the photos and text.
      Their command queues (gtag, fbq, clarity) are set up right away, so nothing sent before then is lost. */
   var afterLoad = function (fn) {
@@ -30,6 +30,7 @@
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
       afterLoad(function () { t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); });
     }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("set", "autoConfig", false, META_PIXEL_ID); /* the pixel doesn't read form boxes */
     window.fbq("init", META_PIXEL_ID);
     window.fbq("track", "PageView");
   }
