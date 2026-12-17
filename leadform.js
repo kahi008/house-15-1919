@@ -21,7 +21,7 @@
   /* Links that used to send readers to the home page form now open this page's form */
   $$('a[href*="#contact"]').forEach(function (a) {
     var href = a.getAttribute("href") || "";
-    if (!/^\.\.\/(\?[^#]*)?#contact$/.test(href)) return;
+    if (!/^\.\.\/(15-1919-9th-ave\/)?(\?[^#]*)?#contact$/.test(href)) return;
     var ask = null;
     try { ask = new URLSearchParams((href.split("?")[1] || "").split("#")[0]).get("ask"); } catch (e) {}
     a.setAttribute("href", "#ask");
